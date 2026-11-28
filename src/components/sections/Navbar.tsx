@@ -179,7 +179,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,padding,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         scrolled && ANIMATION_FLAGS.condensedHeader
           ? 'bg-[var(--surface)]/90 backdrop-blur-xl border-b border-[var(--border)] py-2 sm:py-2.5 shadow-md shadow-black/10'
           : 'bg-transparent py-4 sm:py-5'
@@ -225,7 +225,7 @@ export const Navbar: React.FC = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ duration: 0.18, ease: SHARED_EASE }}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-150 ${
                     isActive
                       ? 'text-[var(--text)] font-semibold'
                       : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -289,7 +289,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: SHARED_EASE }}
-            className="md:hidden fixed inset-x-0 top-[60px] bg-[#070A14]/95 backdrop-blur-3xl border-b border-white/10 shadow-2xl p-6 select-none z-50"
+            className="md:hidden fixed inset-x-0 top-[60px] bg-[var(--bg)]/95 backdrop-blur-3xl border-b border-white/10 shadow-2xl p-6 select-none z-50"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
@@ -304,7 +304,7 @@ export const Navbar: React.FC = () => {
                     onClick={() => handleNavClick(item.id)}
                     whileHover={{ x: 4 }}
                     whileTap={{ scale: 0.97 }}
-                    className={`flex items-center justify-between w-full p-3.5 rounded-xl text-left text-sm font-medium transition-all ${
+                    className={`flex items-center justify-between w-full p-3.5 rounded-xl text-left text-sm font-medium transition-colors duration-150 ${
                       isActive
                         ? 'glass-subcard text-[var(--accent)] !border-cyan-400/40 font-semibold'
                         : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-white/[0.04]'

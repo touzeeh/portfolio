@@ -50,7 +50,7 @@ export const ProjectsSection: React.FC = () => {
         className="space-y-2"
       >
         <span className="text-xs font-mono uppercase tracking-widest text-[var(--accent)] font-semibold drop-shadow-sm">
-          Engineering Showcase
+          Selected Systems
         </span>
         <h2 className="font-display text-section-fluid text-[var(--text)] tracking-tight">
           Selected Projects &amp; Systems
@@ -116,7 +116,7 @@ export const ProjectsSection: React.FC = () => {
                       transition={{ duration: 0.2, ease: SHARED_EASE }}
                       className="glass-subcard p-2.5 rounded-xl text-center transition-colors cursor-default hover:border-cyan-400/40"
                     >
-                      <span className="text-xs font-mono text-cyan-400 font-bold block">
+                      <span className="text-xs font-mono text-cyan-400 font-bold block tabular-nums">
                         {m.value}
                       </span>
                       <span className="text-[11px] text-slate-300 font-medium block mt-0.5">
@@ -172,7 +172,7 @@ export const ProjectsSection: React.FC = () => {
                     key={tech}
                     whileHover={{ y: -3, scale: 1.08 }}
                     transition={{ duration: 0.18, ease: SHARED_EASE }}
-                    className="px-3 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-xs font-mono font-medium text-[var(--text)] hover:border-[var(--accent)] transition-all cursor-default"
+                    className="px-3 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-xs font-mono font-medium text-[var(--text)] hover:border-[var(--accent)] transition-colors duration-150 cursor-default"
                   >
                     {tech}
                   </motion.span>
@@ -195,7 +195,7 @@ export const ProjectsSection: React.FC = () => {
           <motion.div key={project.id} variants={staggerItemVariants} className="h-full">
             <TiltCard
               glareColor={project.accent === 'violet' ? 'rgba(139, 92, 246, 0.22)' : 'rgba(56, 189, 248, 0.22)'}
-              className="glass-card flex flex-col justify-between h-full p-4 sm:p-6 transition-all rounded-[22px] group"
+              className="glass-card flex flex-col justify-between h-full p-4 sm:p-6 transition-[border-color,box-shadow,transform] duration-200 rounded-[22px] group"
             >
               <div className="space-y-4">
                 {/* Thumbnail Preview */}
@@ -277,7 +277,7 @@ export const ProjectsSection: React.FC = () => {
                         transition={{ duration: 0.18, ease: SHARED_EASE }}
                         className="glass-subcard px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-default"
                       >
-                        <span className="text-[var(--accent)] font-semibold">{m.value}</span>{' '}
+                        <span className="text-[var(--accent)] font-semibold tabular-nums">{m.value}</span>{' '}
                         <span className="text-[var(--text-muted)]">({m.label})</span>
                       </motion.div>
                     ))}

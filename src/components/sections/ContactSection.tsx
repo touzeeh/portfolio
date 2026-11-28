@@ -191,7 +191,7 @@ export const ContactSection: React.FC = () => {
                         touched.name && errors.name
                           ? 'border-rose-400/80 focus:ring-rose-400/30'
                           : 'border-white/10 border-t-white/15 focus:border-[var(--accent)] focus:ring-[var(--accent)]/30'
-                      } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 transition-all`}
+                      } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 transition-[border-color,box-shadow] duration-150`}
                     />
                     {touched.name && errors.name && (
                       <p className="text-xs text-rose-400 font-mono mt-1">
@@ -218,7 +218,7 @@ export const ContactSection: React.FC = () => {
                         touched.email && errors.email
                           ? 'border-rose-400/80 focus:ring-rose-400/30'
                           : 'border-white/10 border-t-white/15 focus:border-[var(--accent)] focus:ring-[var(--accent)]/30'
-                      } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 transition-all`}
+                      } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 transition-[border-color,box-shadow] duration-150`}
                     />
                     {touched.email && errors.email && (
                       <p className="text-xs text-rose-400 font-mono mt-1">
@@ -246,7 +246,7 @@ export const ContactSection: React.FC = () => {
                       touched.message && errors.message
                         ? 'border-rose-400/80 focus:ring-rose-400/30'
                         : 'border-white/10 border-t-white/15 focus:border-[var(--accent)] focus:ring-[var(--accent)]/30'
-                    } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 transition-all resize-none`}
+                    } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 transition-[border-color,box-shadow] duration-150 resize-none`}
                   />
                   {touched.message && errors.message && (
                     <p className="text-xs text-rose-400 font-mono mt-1">
@@ -310,7 +310,7 @@ export const ContactSection: React.FC = () => {
               <div className="space-y-3.5">
                 {/* (8) Email with Copy-to-Clipboard Feedback */}
                 <div className="relative group">
-                  <div className="glass-subcard flex items-center justify-between p-3.5 rounded-xl group-hover:border-[var(--accent)]/50 transition-all">
+                  <div className="glass-subcard flex items-center justify-between p-3.5 rounded-xl group-hover:border-[var(--accent)]/50 transition-[border-color,box-shadow] duration-150">
                     <a
                       href={`mailto:${PERSONAL_INFO.email}`}
                       className="flex items-center gap-3.5 flex-1 min-w-0"
@@ -358,7 +358,7 @@ export const ContactSection: React.FC = () => {
                   whileHover={{ x: 4 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.2, ease: SHARED_EASE }}
-                  className="glass-subcard flex items-center gap-3.5 p-3.5 rounded-xl hover:border-slate-400/40 transition-all group"
+                  className="glass-subcard flex items-center gap-3.5 p-3.5 rounded-xl hover:border-slate-400/40 transition-[border-color] duration-150 group"
                 >
                   <div className="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform flex items-center justify-center">
                     <GithubIcon size={18} className="w-[18px] h-[18px] text-white" />
@@ -379,7 +379,7 @@ export const ContactSection: React.FC = () => {
                   whileHover={{ x: 4 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.2, ease: SHARED_EASE }}
-                  className="glass-subcard flex items-center gap-3.5 p-3.5 rounded-xl hover:border-violet-400/50 transition-all group"
+                  className="glass-subcard flex items-center gap-3.5 p-3.5 rounded-xl hover:border-violet-400/50 transition-[border-color] duration-150 group"
                 >
                   <div className="p-2.5 rounded-lg bg-violet-600/15 text-violet-400 shrink-0 group-hover:scale-110 group-hover:-rotate-6 transition-transform flex items-center justify-center">
                     <LinkedinIcon size={18} className="w-[18px] h-[18px]" />

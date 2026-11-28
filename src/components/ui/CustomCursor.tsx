@@ -170,7 +170,7 @@ export const CustomCursor: React.FC = () => {
             scale: isClicking ? 0.85 : 1,
           }}
           transition={{ type: 'spring', damping: 28, stiffness: 500 }}
-          className="rounded-full bg-[#22d3ee] border-2 border-[#070A14] shadow-[0_0_12px_#22d3ee,0_0_20px_rgba(34,211,238,0.8)] flex items-center justify-center cursor-none"
+          className="rounded-full bg-[var(--accent)] border-2 border-[var(--bg)] shadow-[0_0_12px_var(--accent),0_0_20px_rgba(34,211,238,0.8)] flex items-center justify-center cursor-none"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#ffffff]" />
         </motion.div>

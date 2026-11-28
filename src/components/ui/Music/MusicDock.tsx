@@ -143,7 +143,7 @@ export const MusicDock: React.FC = () => {
             whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
             whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
             transition={{ duration: 0.18, ease: SHARED_EASE }}
-            className={`relative w-7 h-7 rounded-full flex items-center justify-center bg-transparent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer touch-manipulation after:absolute after:-inset-2.5 after:content-[''] ${
+            className={`relative w-7 h-7 rounded-full flex items-center justify-center bg-transparent transition-[border-color,color,box-shadow,opacity] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer touch-manipulation after:absolute after:-inset-2.5 after:content-[''] ${
               isPlaying
                 ? 'border border-[var(--accent)]/60 text-[var(--accent)] shadow-[0_0_12px_rgba(34,211,238,0.25)]'
                 : 'border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--accent)]/50 opacity-60'

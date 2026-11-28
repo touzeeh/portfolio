@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
     id: 'karigarkart',
     title: 'KarigarKart',
     tagline: 'Artisan Marketplace & Inventory Platform',
-    description: 'Digital commerce ecosystem empowering traditional craftspeople to manage catalog inventory and process customer orders.',
+    description: 'Digital commerce platform enabling traditional artisans to manage catalog inventory and fulfill customer orders.',
     problem: 'Traditional artisans lack accessible inventory synchronization to catalog handmade crafts beyond roadside stalls.',
     role: 'Full-Stack Developer (FastAPI Backend & Flutter Client)',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Flutter'],

@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+@theme {
+  --color-bg: #070A14;
+  --color-surface: #0E1424;
+  --color-surface-2: #141B30;
+  --color-border: rgba(148, 163, 184, 0.16);
+  --color-text: #E8ECF6;
+  --color-text-muted: #A3AEC7;
+  --color-accent: #22D3EE;
+  --color-accent-2: #A78BFA;
+  --color-award: #FBBF24;
+}
+
 @layer base {
   :root {
     --bg: #070A14;

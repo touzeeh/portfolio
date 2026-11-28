@@ -125,7 +125,7 @@ export const HeroSection: React.FC = () => {
             href="#wins"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.96 }}
-            className="glass-pill inline-flex flex-wrap items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full border border-amber-500/35 border-t-amber-400/60 hover:border-amber-400/80 text-[11px] sm:text-xs font-mono text-amber-300 shadow-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.3)] transition-all group touch-manipulation max-w-full text-center"
+            className="glass-pill inline-flex flex-wrap items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full border border-amber-500/35 border-t-amber-400/60 hover:border-amber-400/80 text-[11px] sm:text-xs font-mono text-amber-300 shadow-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.3)] transition-[border-color,box-shadow,transform] duration-200 group touch-manipulation max-w-full text-center"
             title="View Hackathon Win & Verified Proof"
           >
             <TrophyIcon className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition-transform shrink-0" />

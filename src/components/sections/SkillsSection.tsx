@@ -51,7 +51,7 @@ export const SkillsSection: React.FC = () => {
           >
             <TiltCard
               glareColor="rgba(255, 255, 255, 0.08)"
-              className="glass-card p-5 sm:p-7 flex flex-col justify-between h-full rounded-[20px]"
+              className="glass-card p-5 sm:p-7 flex flex-col justify-between h-full rounded-[20px] group transition-[border-color,box-shadow,transform] duration-200"
             >
               <div className="space-y-4">
                 {/* Category Header with pulsing status aura */}

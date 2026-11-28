@@ -157,7 +157,7 @@ export const WayfindingRouteLine: React.FC = () => {
                   )}
 
                   <div
-                    className={`w-3 h-3 rounded-full border transition-all duration-300 ${
+                    className={`w-3 h-3 rounded-full border transition-[transform,background-color,border-color,box-shadow] duration-300 ${
                       isActive
                         ? 'bg-[var(--accent)] border-white scale-125 shadow-[0_0_12px_rgba(34,211,238,0.95)]'
                         : 'bg-[var(--surface-2)] border-[var(--border)] group-hover:border-[var(--accent)] group-hover:scale-115'
@@ -167,7 +167,7 @@ export const WayfindingRouteLine: React.FC = () => {
 
                 {/* Popout Eyebrow Label on Hover or Active */}
                 <span
-                  className={`absolute left-7 font-mono text-[11px] whitespace-nowrap px-2 py-0.5 rounded bg-[var(--surface-2)]/90 border border-[var(--border)] backdrop-blur-sm transition-all duration-200 select-none pointer-events-none shadow-sm ${
+                  className={`absolute left-7 font-mono text-[11px] whitespace-nowrap px-2 py-0.5 rounded bg-[var(--surface-2)]/90 border border-[var(--border)] backdrop-blur-sm transition-[opacity,transform,border-color] duration-200 select-none pointer-events-none shadow-sm ${
                     isActive
                       ? 'text-[var(--text)] font-semibold opacity-100 translate-x-0 border-[var(--accent)]/50'
                       : 'text-[var(--text-muted)] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0'

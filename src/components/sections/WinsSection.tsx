@@ -107,7 +107,7 @@ export const WinsSection: React.FC = () => {
           >
             <TiltCard
               glareColor="rgba(245, 158, 11, 0.22)"
-              className="glass-card flex flex-col justify-between h-full p-4 sm:p-6 transition-all rounded-[20px] group flex-1"
+              className="glass-card flex flex-col justify-between h-full p-4 sm:p-6 transition-[border-color,box-shadow,transform] duration-200 rounded-[20px] group flex-1"
             >
               <div className="space-y-4">
                 {/* Image Frame with Clean Hairline */}
