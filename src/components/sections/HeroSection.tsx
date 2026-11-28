@@ -238,9 +238,6 @@ export const HeroSection: React.FC = () => {
               </div>
             </div>
           </div>
-          <p className="text-[11px] font-mono text-[var(--text-muted)] text-center sm:text-right">
-            Drag stage to spin 3D model
-          </p>
         </motion.div>
       </div>
     </section>

@@ -100,7 +100,7 @@ export const StageViewport3D: React.FC<StageViewport3DProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const glRef = useRef<THREE.WebGLRenderer | null>(null);
-  const [inView, setInView] = useState(projectId === 'innersight');
+  const [inView, setInView] = useState(false);
   const mounted = useSyncExternalStore(emptySub, () => true, () => false);
   const shouldReduceMotion = Boolean(useReducedMotion());
   const { wireframeMode, activeFloor, dragYawRef, dragPitchRef, inspectProject } = useSpatial();
@@ -141,7 +141,7 @@ export const StageViewport3D: React.FC<StageViewport3DProps> = ({
       ([entry]) => {
         setInView(entry.isIntersecting);
       },
-      { rootMargin: '60px 0px' }
+      { rootMargin: '20px 0px' }
     );
     obs.observe(el);
     return () => obs.disconnect();

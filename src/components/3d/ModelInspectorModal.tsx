@@ -78,14 +78,9 @@ export const ModelInspectorModal: React.FC = () => {
             <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-[var(--border)] bg-[#070b15]/80">
               <div className="flex items-center gap-2.5 min-w-0">
                 <CubeIcon className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                <div className="min-w-0">
-                  <h3 id="inspector-title" className="font-display text-sm sm:text-base font-semibold text-[var(--text)] truncate">
-                    {inspectProject.title} — 360° Model
-                  </h3>
-                  <p className="text-[11px] font-mono text-[var(--text-muted)] truncate">
-                    {inspectProject.modelHint}
-                  </p>
-                </div>
+                <h3 id="inspector-title" className="font-display text-sm sm:text-base font-semibold text-[var(--text)] truncate">
+                  {inspectProject.title} — 3D
+                </h3>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">

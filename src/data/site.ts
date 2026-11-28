@@ -6,16 +6,13 @@ export interface SiteMetric {
 export interface SiteProject {
   id: 'innersight' | 'karigarkart' | 'routeguard';
   title: string;
-  tagline: string;
   summary: string;
   stack: string[];
   metrics: SiteMetric[];
-  modelHint: string;
   links: {
     codeUrl?: string;
     liveUrl?: string;
   };
-  installCmd?: string;
 }
 
 export interface SkillGroup {
@@ -71,28 +68,24 @@ export const SITE_DATA = {
     {
       id: 'innersight',
       title: 'InnerSight',
-      tagline: '3D multi-floor hospital wayfinding in Three.js',
-      summary: 'Interactive 3-floor WebGL hospital navigation using weighted A* routing across 42 indoor waypoints and elevator shafts.',
+      summary: '3-floor Three.js hospital wayfinding with A* routing across 42 waypoints.',
       stack: ['Three.js', 'TypeScript', 'React', 'A*'],
       metrics: [
-        { label: 'Path Compute', value: '< 1ms' },
-        { label: 'Render Rate', value: '60 FPS' },
-        { label: 'Graph Nodes', value: '42' },
+        { label: 'path', value: '< 1ms' },
+        { label: 'render', value: '60 FPS' },
+        { label: 'nodes', value: '42' },
       ],
-      modelHint: '3-floor architectural mesh with live A* spline',
       links: {},
     },
     {
       id: 'karigarkart',
       title: 'KarigarKart',
-      tagline: 'Artisan marketplace and inventory API',
-      summary: 'Normalized 8-table PostgreSQL schema and FastAPI REST service paired with a cross-platform Flutter client.',
+      summary: 'Artisan marketplace on an 8-table PostgreSQL schema, FastAPI, and Flutter.',
       stack: ['FastAPI', 'Python', 'PostgreSQL', 'Flutter'],
       metrics: [
-        { label: 'p95 Latency', value: '< 120ms' },
-        { label: 'DB Schema', value: '8 tables' },
+        { label: 'p95 API', value: '< 120ms' },
+        { label: 'tables', value: '8' },
       ],
-      modelHint: '8-node relational PostgreSQL cluster',
       links: {
         codeUrl: 'https://github.com/touzeeh/KarigarKartBackend',
       },
@@ -100,15 +93,12 @@ export const SITE_DATA = {
     {
       id: 'routeguard',
       title: 'RouteGuard',
-      tagline: 'Zero-dependency token-bucket rate limiter',
-      summary: 'In-memory rate limiting and route authorization middleware for Express with automated fallback control.',
+      summary: 'Zero-dependency token-bucket rate limiter middleware for Express.',
       stack: ['Node.js', 'Express', 'JavaScript'],
       metrics: [
-        { label: 'Overhead', value: '< 2ms' },
-        { label: 'Dependencies', value: '0' },
+        { label: 'overhead', value: '< 2ms' },
+        { label: 'deps', value: '0' },
       ],
-      modelHint: 'Concentric token-bucket shield rings',
-      installCmd: 'git clone https://github.com/touzeeh/RouteGaurd.git',
       links: {
         codeUrl: 'https://github.com/touzeeh/RouteGaurd',
       },

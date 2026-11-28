@@ -100,13 +100,9 @@ export const ContactSection: React.FC = () => {
         whileInView="visible"
         viewport={VIEWPORT_CONFIG}
         variants={scrollRevealVariants}
-        className="space-y-1.5"
       >
-        <span className="text-xs font-mono text-[var(--accent)] font-medium block">
-          03 · Contact
-        </span>
         <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--text)]">
-          Direct Signal
+          Contact
         </h2>
       </motion.div>
 
