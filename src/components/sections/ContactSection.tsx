@@ -2,36 +2,29 @@
 
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { PERSONAL_INFO } from '@/data/portfolioData';
+import { SITE_DATA } from '@/data/site';
+import { StageViewport3D } from '@/components/3d/StageViewport3D';
 import { CheckIcon, CopyIcon, GmailIcon, GithubIcon, LinkedinIcon } from '@/components/ui/Icons';
 import { TiltCard } from '@/components/ui/TiltCard';
-import {
-  scrollRevealVariants,
-  staggerGridVariants,
-  staggerItemVariants,
-  VIEWPORT_CONFIG,
-  SHARED_EASE,
-} from '@/lib/animations';
+import { scrollRevealVariants, VIEWPORT_CONFIG, SHARED_EASE } from '@/lib/animations';
 
 export const ContactSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
 
-  // Form input state
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [touched, setTouched] = useState({ name: false, email: false, message: false });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [statusMessage, setStatusMessage] = useState('');
   const [copied, setCopied] = useState(false);
 
-  // (6) Inline validation logic
   const validate = () => {
     const errors: { name?: string; email?: string; message?: string } = {};
     if (!formData.name.trim() || formData.name.trim().length < 2) {
-      errors.name = 'Please provide your name (min 2 characters).';
+      errors.name = 'Name required (min 2 chars).';
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
-      errors.email = 'Please provide a valid email address.';
+      errors.email = 'Valid email required.';
     }
     if (!formData.message.trim() || formData.message.trim().length < 10) {
       errors.message = 'Message must be at least 10 characters.';
@@ -54,20 +47,18 @@ export const ContactSection: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setTouched({ name: true, email: true, message: true });
-
     if (!isValid) return;
 
     setStatus('loading');
-    setStatusMessage('Transmitting message...');
+    setStatusMessage('Sending...');
 
     const data = new FormData();
-    // Verified Web3Forms Public Access Key
     data.append('access_key', '6efb1fda-7860-4bbc-9978-bf37460a177f');
     data.append('name', formData.name);
     data.append('email', formData.email);
     data.append('message', formData.message);
-    data.append('subject', `Inquiry on touzeeh.xyz from ${formData.name}`);
-    data.append('from_name', 'Touzeeh Ahmed Portfolio');
+    data.append('subject', `Message from ${formData.name} via touzeeh.xyz`);
+    data.append('from_name', 'touzeeh.xyz');
     data.append('botcheck', '');
 
     try {
@@ -75,108 +66,89 @@ export const ContactSection: React.FC = () => {
         method: 'POST',
         body: data,
       });
-
       const result = await response.json();
 
       if (result.success) {
         setStatus('success');
-        setStatusMessage('Message transmitted successfully!');
+        setStatusMessage('Sent.');
         setFormData({ name: '', email: '', message: '' });
         setTouched({ name: false, email: false, message: false });
       } else {
         setStatus('error');
-        setStatusMessage(result.message || `Submission failed. Please email ${PERSONAL_INFO.email} directly.`);
+        setStatusMessage(result.message || `Email ${SITE_DATA.personal.email} directly.`);
       }
     } catch {
       setStatus('error');
-      setStatusMessage(`Network issue. Please email ${PERSONAL_INFO.email} directly.`);
+      setStatusMessage(`Network error. Email ${SITE_DATA.personal.email} directly.`);
     }
   };
 
-  // (8) Copy-to-clipboard feedback on verified email
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      await navigator.clipboard.writeText(SITE_DATA.personal.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 1800);
     } catch {
-      window.location.href = `mailto:${PERSONAL_INFO.email}`;
+      window.location.href = `mailto:${SITE_DATA.personal.email}`;
     }
   };
 
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 max-w-6xl mx-auto">
-      {/* (1) Section Header Scroll Reveal */}
+    <section id="contact" className="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto space-y-8">
       <motion.div
         initial="hidden"
         whileInView="visible"
         viewport={VIEWPORT_CONFIG}
         variants={scrollRevealVariants}
-        className="mb-8 sm:mb-14 space-y-2"
+        className="space-y-1.5"
       >
-        <span className="text-xs font-mono uppercase tracking-widest text-[var(--accent)] font-semibold drop-shadow-sm">
-          Get in Touch
+        <span className="text-xs font-mono text-[var(--accent)] font-medium block">
+          03 · Contact
         </span>
-        <h2 className="font-display text-section-fluid text-[var(--text)] tracking-tight">
-          Let's Connect
+        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--text)]">
+          Direct Signal
         </h2>
-        <p className="text-[var(--text-muted)] text-base max-w-xl">
-          Whether you have an internship opportunity, an engineering project, or want to connect, send a message below.
-        </p>
       </motion.div>
 
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={VIEWPORT_CONFIG}
-        variants={staggerGridVariants}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7"
-      >
-        {/* Contact Form Card (spans 7 cols) */}
-        <motion.div variants={staggerItemVariants} className="lg:col-span-7 h-full">
-          <TiltCard
-            glareColor="rgba(34, 211, 238, 0.12)"
-            className="glass-card p-4 sm:p-8 rounded-[20px] h-full"
-          >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Form (7 cols) */}
+        <div className="lg:col-span-7">
+          <TiltCard className="hud-panel p-5 sm:p-7 rounded-2xl h-full">
             {status === 'success' ? (
               <motion.div
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.95 }}
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.35, ease: SHARED_EASE }}
-                className="text-center py-12 space-y-4"
+                transition={{ duration: 0.25, ease: SHARED_EASE }}
+                className="text-center py-10 space-y-4"
               >
-                <div className="w-14 h-14 rounded-full bg-emerald-500/20 border-2 border-emerald-500/50 text-emerald-400 flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(16,185,129,0.3)]">
-                  <CheckIcon className="w-7 h-7" />
+                <div className="w-12 h-12 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-400 flex items-center justify-center mx-auto">
+                  <CheckIcon className="w-6 h-6" />
                 </div>
-                <h3 className="font-display text-2xl font-bold text-[var(--text)]">
-                  Message Transmitted
+                <h3 className="font-display text-xl font-semibold text-[var(--text)]">
+                  Message Sent
                 </h3>
-                <p className="text-sm text-[var(--text-muted)] max-w-sm mx-auto leading-relaxed">
-                  Thank you! Your message has been sent directly to <span className="text-[var(--text)] font-semibold">{PERSONAL_INFO.email}</span>.
+                <p className="text-sm text-[var(--text-muted)]">
+                  Delivered to {SITE_DATA.personal.email}.
                 </p>
-                <motion.button
+                <button
                   type="button"
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.97 }}
                   onClick={() => {
                     setStatus('idle');
                     setStatusMessage('');
                   }}
-                  className="btn-secondary text-xs mt-3"
+                  className="btn-secondary text-xs"
                 >
-                  Send Another Message
-                </motion.button>
+                  Send another
+                </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                {/* Anti-Spam Honeypot */}
-                <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+              <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Name Field */}
                   <div className="space-y-1.5">
-                    <label htmlFor="name" className="text-sm font-medium text-[var(--text)]">
-                      Your Name <span className="text-[var(--accent)]">*</span>
+                    <label htmlFor="name" className="text-xs font-mono text-[var(--text-muted)]">
+                      Name
                     </label>
                     <input
                       type="text"
@@ -186,24 +158,21 @@ export const ContactSection: React.FC = () => {
                       onChange={handleChange}
                       onBlur={() => handleBlur('name')}
                       required
-                      placeholder="e.g. Alex Smith"
-                      className={`w-full px-4 py-2.5 rounded-xl bg-slate-950/60 backdrop-blur-md border ${
+                      placeholder="Your name"
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#070b15]/75 border ${
                         touched.name && errors.name
-                          ? 'border-rose-400/80 focus:ring-rose-400/30'
-                          : 'border-white/10 border-t-white/15 focus:border-[var(--accent)] focus:ring-[var(--accent)]/30'
-                      } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 transition-[border-color,box-shadow] duration-150`}
+                          ? 'border-rose-400/80'
+                          : 'border-[var(--border)] focus:border-[var(--accent)]'
+                      } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)]/60 focus:outline-none transition-[border-color] duration-150`}
                     />
                     {touched.name && errors.name && (
-                      <p className="text-xs text-rose-400 font-mono mt-1">
-                        {errors.name}
-                      </p>
+                      <p className="text-xs text-rose-400 font-mono">{errors.name}</p>
                     )}
                   </div>
 
-                  {/* Email Field */}
                   <div className="space-y-1.5">
-                    <label htmlFor="email" className="text-sm font-medium text-[var(--text)]">
-                      Email Address <span className="text-[var(--accent)]">*</span>
+                    <label htmlFor="email" className="text-xs font-mono text-[var(--text-muted)]">
+                      Email
                     </label>
                     <input
                       type="email"
@@ -213,25 +182,22 @@ export const ContactSection: React.FC = () => {
                       onChange={handleChange}
                       onBlur={() => handleBlur('email')}
                       required
-                      placeholder="alex@company.com"
-                      className={`w-full px-4 py-2.5 rounded-xl bg-slate-950/60 backdrop-blur-md border ${
+                      placeholder="you@domain.com"
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#070b15]/75 border ${
                         touched.email && errors.email
-                          ? 'border-rose-400/80 focus:ring-rose-400/30'
-                          : 'border-white/10 border-t-white/15 focus:border-[var(--accent)] focus:ring-[var(--accent)]/30'
-                      } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 transition-[border-color,box-shadow] duration-150`}
+                          ? 'border-rose-400/80'
+                          : 'border-[var(--border)] focus:border-[var(--accent)]'
+                      } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)]/60 focus:outline-none transition-[border-color] duration-150`}
                     />
                     {touched.email && errors.email && (
-                      <p className="text-xs text-rose-400 font-mono mt-1">
-                        {errors.email}
-                      </p>
+                      <p className="text-xs text-rose-400 font-mono">{errors.email}</p>
                     )}
                   </div>
                 </div>
 
-                {/* Message Field */}
                 <div className="space-y-1.5">
-                  <label htmlFor="message" className="text-sm font-medium text-[var(--text)]">
-                    Message <span className="text-[var(--accent)]">*</span>
+                  <label htmlFor="message" className="text-xs font-mono text-[var(--text-muted)]">
+                    Message
                   </label>
                   <textarea
                     id="message"
@@ -241,161 +207,128 @@ export const ContactSection: React.FC = () => {
                     onBlur={() => handleBlur('message')}
                     required
                     rows={4}
-                    placeholder="Tell me about your team, role, or project..."
-                    className={`w-full px-4 py-2.5 rounded-xl bg-slate-950/60 backdrop-blur-md border ${
+                    placeholder="Role, project, or question"
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-[#070b15]/75 border ${
                       touched.message && errors.message
-                        ? 'border-rose-400/80 focus:ring-rose-400/30'
-                        : 'border-white/10 border-t-white/15 focus:border-[var(--accent)] focus:ring-[var(--accent)]/30'
-                    } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 transition-[border-color,box-shadow] duration-150 resize-none`}
+                        ? 'border-rose-400/80'
+                        : 'border-[var(--border)] focus:border-[var(--accent)]'
+                    } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)]/60 focus:outline-none transition-[border-color] duration-150 resize-none`}
                   />
                   {touched.message && errors.message && (
-                    <p className="text-xs text-rose-400 font-mono mt-1">
-                      {errors.message}
-                    </p>
+                    <p className="text-xs text-rose-400 font-mono">{errors.message}</p>
                   )}
                 </div>
 
-                {/* Status Message */}
                 {status === 'error' && (
-                  <p className="text-xs text-rose-400 font-mono">
-                    {statusMessage}
-                  </p>
+                  <p className="text-xs text-rose-400 font-mono">{statusMessage}</p>
                 )}
 
-                {/* (6) Send button with loading/success/error states, shimmer sweep & spring physics */}
-                <motion.button
+                <button
                   type="submit"
                   disabled={status === 'loading'}
-                  animate={status === 'error' && !shouldReduceMotion ? { x: [-5, 5, -5, 5, 0] } : undefined}
-                  whileHover={{ scale: 1.03, y: -2 }}
-                  whileTap={{ scale: 0.96 }}
-                  transition={{ duration: 0.2, ease: SHARED_EASE }}
-                  className={`btn-primary w-full py-3 text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:shadow-cyan-500/25 ${
+                  className={`btn-primary w-full text-sm ${
                     status === 'loading' ? 'opacity-70 cursor-wait' : ''
                   }`}
                 >
-                  {status === 'loading' && (
-                    <div className="w-4 h-4 border-2 border-slate-900/30 border-t-slate-900 rounded-full animate-spin" />
-                  )}
-                  <span>
-                    {status === 'loading'
-                      ? 'Transmitting...'
-                      : status === 'error'
-                      ? 'Retry Transmission'
-                      : 'Send Message'}
-                  </span>
-                </motion.button>
+                  {status === 'loading' ? 'Sending...' : 'Send Message'}
+                </button>
               </form>
             )}
           </TiltCard>
-        </motion.div>
+        </div>
 
-        {/* Direct Channels (spans 5 cols) */}
-        <motion.div variants={staggerItemVariants} className="lg:col-span-5 flex flex-col justify-between space-y-6 h-full">
-          <TiltCard
-            glareColor="rgba(167, 139, 250, 0.15)"
-            className="glass-card p-4 sm:p-8 h-full flex flex-col justify-between rounded-[20px]"
-          >
-            <div className="space-y-6">
-              <div>
-                <h3 className="font-display text-lg font-bold text-[var(--text)] mb-2">
-                  Direct Communication
-                </h3>
-                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                  Feel free to email directly or copy the address to your clipboard.
-                </p>
+        {/* Direct Links (5 cols) */}
+        <div className="lg:col-span-5">
+          <div className="hud-panel p-5 sm:p-7 rounded-2xl h-full flex flex-col justify-between gap-4">
+            <div className="space-y-3">
+              {/* Gmail with Copy */}
+              <div className="hud-subpanel flex items-center justify-between p-3.5 rounded-xl">
+                <a
+                  href={`mailto:${SITE_DATA.personal.email}`}
+                  className="flex items-center gap-3 flex-1 min-w-0 group"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                    <GmailIcon size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-mono text-[var(--text-muted)] block">Email</span>
+                    <span className="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors truncate block">
+                      {SITE_DATA.personal.email}
+                    </span>
+                  </div>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="ml-2 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text)] inline-flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer"
+                  aria-label="Copy email address"
+                >
+                  {copied ? (
+                    <>
+                      <CheckIcon className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="text-emerald-400">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <CopyIcon className="w-3.5 h-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
               </div>
 
-              {/* Channels as clear interactive links */}
-              <div className="space-y-3.5">
-                {/* (8) Email with Copy-to-Clipboard Feedback */}
-                <div className="relative group">
-                  <div className="glass-subcard flex items-center justify-between p-3.5 rounded-xl group-hover:border-[var(--accent)]/50 transition-[border-color,box-shadow] duration-150">
-                    <a
-                      href={`mailto:${PERSONAL_INFO.email}`}
-                      className="flex items-center gap-3.5 flex-1 min-w-0"
-                    >
-                      <div className="p-2.5 rounded-lg bg-cyan-600/15 text-[var(--accent)] shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform flex items-center justify-center">
-                        <GmailIcon size={18} className="w-[18px] h-[18px]" />
-                      </div>
-                      <div className="truncate">
-                        <span className="text-xs font-mono text-[var(--text-muted)] block">Email Address</span>
-                        <span className="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors truncate block">
-                          {PERSONAL_INFO.email}
-                        </span>
-                      </div>
-                    </a>
-
-                    <motion.button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      transition={{ duration: 0.15 }}
-                      className="ml-2 px-3 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text)] flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer"
-                      aria-label="Copy email address"
-                    >
-                      {copied ? (
-                        <>
-                          <CheckIcon className="w-3.5 h-3.5 text-emerald-400" />
-                          <span className="text-emerald-400 font-medium">Copied!</span>
-                        </>
-                      ) : (
-                        <>
-                          <CopyIcon className="w-3.5 h-3.5" />
-                          <span>Copy</span>
-                        </>
-                      )}
-                    </motion.button>
-                  </div>
+              {/* GitHub */}
+              <a
+                href={SITE_DATA.personal.github}
+                target="_blank"
+                rel="noreferrer"
+                className="hud-subpanel flex items-center gap-3 p-3.5 rounded-xl hover:border-[var(--accent)]/50 transition-colors group"
+              >
+                <div className="w-9 h-9 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                  <GithubIcon size={18} />
                 </div>
+                <div className="min-w-0">
+                  <span className="text-[11px] font-mono text-[var(--text-muted)] block">GitHub</span>
+                  <span className="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors truncate block">
+                    github.com/{SITE_DATA.personal.githubHandle}
+                  </span>
+                </div>
+              </a>
 
-                {/* GitHub Channel */}
-                <motion.a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  whileHover={{ x: 4 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.2, ease: SHARED_EASE }}
-                  className="glass-subcard flex items-center gap-3.5 p-3.5 rounded-xl hover:border-slate-400/40 transition-[border-color] duration-150 group"
-                >
-                  <div className="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform flex items-center justify-center">
-                    <GithubIcon size={18} className="w-[18px] h-[18px] text-white" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono text-[var(--text-muted)] block">GitHub</span>
-                    <span className="text-sm font-medium text-[var(--text)] transition-colors">
-                      github.com/{PERSONAL_INFO.githubHandle}
-                    </span>
-                  </div>
-                </motion.a>
-
-                {/* LinkedIn Channel */}
-                <motion.a
-                  href={PERSONAL_INFO.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  whileHover={{ x: 4 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.2, ease: SHARED_EASE }}
-                  className="glass-subcard flex items-center gap-3.5 p-3.5 rounded-xl hover:border-violet-400/50 transition-[border-color] duration-150 group"
-                >
-                  <div className="p-2.5 rounded-lg bg-violet-600/15 text-violet-400 shrink-0 group-hover:scale-110 group-hover:-rotate-6 transition-transform flex items-center justify-center">
-                    <LinkedinIcon size={18} className="w-[18px] h-[18px]" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono text-[var(--text-muted)] block">LinkedIn</span>
-                    <span className="text-sm font-medium text-[var(--text)] group-hover:text-violet-400 transition-colors">
-                      linkedin.com/in/{PERSONAL_INFO.linkedinHandle}
-                    </span>
-                  </div>
-                </motion.a>
-              </div>
+              {/* LinkedIn */}
+              <a
+                href={SITE_DATA.personal.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="hud-subpanel flex items-center gap-3 p-3.5 rounded-xl hover:border-[var(--accent)]/50 transition-colors group"
+              >
+                <div className="w-9 h-9 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                  <LinkedinIcon size={18} />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[11px] font-mono text-[var(--text-muted)] block">LinkedIn</span>
+                  <span className="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors truncate block">
+                    linkedin.com/in/{SITE_DATA.personal.linkedinHandle}
+                  </span>
+                </div>
+              </a>
             </div>
-          </TiltCard>
-        </motion.div>
-      </motion.div>
+
+            <div className="relative h-28 rounded-xl border border-[var(--border)] bg-transparent overflow-hidden">
+              <StageViewport3D projectId="signal" cameraZ={4.6} interactiveDrag={false} />
+              <span className="absolute bottom-2 left-2.5 text-[10px] font-mono text-[var(--accent)] px-2 py-0.5 rounded bg-[var(--surface)]/80 border border-[var(--border)]">
+                Transceiver · Active
+              </span>
+            </div>
+
+            <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
+              <span>Location</span>
+              <span className="text-[var(--text)]">{SITE_DATA.personal.location}</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 };

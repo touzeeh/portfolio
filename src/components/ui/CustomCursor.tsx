@@ -131,23 +131,21 @@ export const CustomCursor: React.FC = () => {
         className="fixed top-0 left-0 pointer-events-none flex items-center justify-center -translate-x-1/2 -translate-y-1/2 rounded-full will-change-transform z-10"
         style={{ x: ringX, y: ringY }}
         animate={{
-          width: isHovered ? 48 : isClicking ? 28 : 36,
-          height: isHovered ? 48 : isClicking ? 28 : 36,
+          width: isHovered ? 42 : isClicking ? 26 : 32,
+          height: isHovered ? 42 : isClicking ? 26 : 32,
           borderColor: isHovered
             ? '#22d3ee'
             : isClicking
-            ? '#a78bfa'
-            : 'rgba(34, 211, 238, 0.7)',
+            ? '#f1f5f9'
+            : 'rgba(34, 211, 238, 0.55)',
           backgroundColor: isHovered
-            ? 'rgba(34, 211, 238, 0.15)'
+            ? 'rgba(34, 211, 238, 0.12)'
             : isClicking
-            ? 'rgba(167, 139, 250, 0.22)'
-            : 'rgba(34, 211, 238, 0.04)',
+            ? 'rgba(241, 245, 249, 0.12)'
+            : 'rgba(34, 211, 238, 0.03)',
           boxShadow: isHovered
-            ? '0 0 20px rgba(34, 211, 238, 0.55), inset 0 0 10px rgba(34, 211, 238, 0.25)'
-            : isClicking
-            ? '0 0 16px rgba(167, 139, 250, 0.55)'
-            : '0 0 10px rgba(34, 211, 238, 0.3)',
+            ? '0 0 12px rgba(34, 211, 238, 0.25)'
+            : 'none',
           borderWidth: '1.5px',
           scale: isClicking ? 0.92 : 1,
         }}

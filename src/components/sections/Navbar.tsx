@@ -29,7 +29,7 @@ export const Navbar: React.FC = () => {
   const lensRef = useRef<{ destroy?: () => void; setTint?: (tint: string) => void } | null>(null);
   const isMountedRef = useRef(true);
 
-  // Apply liquidGL glass effect to ONE element only: the navbar pill
+  // Apply liquidGL glass effect strictly to the center navbar pill
   useEffect(() => {
     isMountedRef.current = true;
 
@@ -47,7 +47,7 @@ export const Navbar: React.FC = () => {
           target: '#navbar-pill-lens',
           content: false,
           snapshot: 'body',
-          engine: 'auto', // WebGPU -> WebGL2 -> WebGL1 -> CSS fallback
+          engine: 'auto',
           refraction: 0.015,
           bevelDepth: 0.08,
           bevelWidth: 0.12,
@@ -55,7 +55,7 @@ export const Navbar: React.FC = () => {
           shadow: false,
           specular: true,
           reveal: 'none',
-          tint: 'rgba(14, 20, 36, 0.40)',
+          tint: 'rgba(11, 16, 29, 0.45)',
         });
         if (!isMountedRef.current) {
           instance?.destroy?.();
@@ -63,7 +63,6 @@ export const Navbar: React.FC = () => {
           lensRef.current = instance;
         }
       } catch (err) {
-        // Fall back to normal CSS backdrop-filter glass if WebGL fails
         console.warn('liquidGL fallback to CSS glass:', err);
       }
     };
@@ -79,19 +78,15 @@ export const Navbar: React.FC = () => {
     };
   }, []);
 
-  // Scroll-spy with IntersectionObserver & distance-to-focal-point
   useEffect(() => {
     const handleScroll = () => {
-      // Condense header after 40px scroll
       setScrolled(window.scrollY > 40);
 
-      // NO active nav item in the hero section (< 260px)
       if (window.scrollY < 260) {
         setActiveSection('');
         return;
       }
 
-      // Compute section closest to target reading zone (top 35% of viewport)
       const focalY = window.innerHeight * 0.35;
       let closestId = '';
       let closestDist = Infinity;
@@ -100,7 +95,7 @@ export const Navbar: React.FC = () => {
         const el = document.getElementById(item.id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= focalY + 120 && rect.bottom >= focalY - 80) {
+          if (rect.top <= focalY + 140 && rect.bottom >= focalY - 100) {
             const dist = Math.abs(rect.top - focalY);
             if (dist < closestDist) {
               closestDist = dist;
@@ -114,38 +109,9 @@ export const Navbar: React.FC = () => {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
-
-    // IntersectionObserver fallback for smooth entry
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (window.scrollY < 260) {
-          setActiveSection('');
-          return;
-        }
-        const visible = entries.filter((e) => e.isIntersecting);
-        if (visible.length > 0) {
-          visible.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-20% 0px -40% 0px',
-        threshold: [0.15, 0.3, 0.6],
-      }
-    );
-
-    SITE_DATA.nav.forEach((item) => {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
-    });
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      observer.disconnect();
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Trap focus when mobile menu is open & ESC to close
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && mobileMenuOpen) {
@@ -179,13 +145,13 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,padding,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,padding,border-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         scrolled && ANIMATION_FLAGS.condensedHeader
-          ? 'bg-[var(--surface)]/90 backdrop-blur-xl border-b border-[var(--border)] py-2 sm:py-2.5 shadow-md shadow-black/10'
-          : 'bg-transparent py-4 sm:py-5'
+          ? 'bg-[var(--surface)]/85 backdrop-blur-xl border-b border-[var(--border)] py-2.5'
+          : 'bg-transparent py-4'
       }`}
     >
-      {/* Top Wayfinding Line Progress */}
+      {/* Top Scroll Progress */}
       <motion.div
         style={{
           scaleX: scrollYProgress,
@@ -195,19 +161,18 @@ export const Navbar: React.FC = () => {
         aria-hidden="true"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-[1fr_auto_1fr] items-center">
-        {/* Left Column: Music Dock (28px button + 10px gap + lyric line) */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-[1fr_auto_1fr] items-center">
+        {/* Left: Music Dock */}
         <div className="min-w-0 flex items-center pr-3">
           <MusicDock />
         </div>
 
-        {/* Center Column: Center Pill Nav (Desktop) with liquidGL Glass Effect */}
+        {/* Center: liquidGL Glass Pill Nav */}
         <nav
           id="navbar-pill"
           aria-label="Main section navigation"
-          className="hidden md:flex items-center justify-center gap-1 p-1 rounded-full bg-[var(--surface-2)]/80 backdrop-blur-md border border-[var(--border)] shadow-lg shadow-black/20 relative"
+          className="hidden md:flex items-center justify-center gap-1 p-1 rounded-full bg-[var(--surface-2)]/75 backdrop-blur-md border border-[var(--border)] shadow-lg relative"
         >
-          {/* Glass Lens Element for liquidGL */}
           <div
             id="navbar-pill-lens"
             aria-hidden="true"
@@ -218,14 +183,11 @@ export const Navbar: React.FC = () => {
             {SITE_DATA.nav.map((item) => {
               const isActive = activeSection === item.id;
               return (
-                <motion.button
+                <button
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.18, ease: SHARED_EASE }}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-150 ${
+                  className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors duration-150 cursor-pointer ${
                     isActive
                       ? 'text-[var(--text)] font-semibold'
                       : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -235,61 +197,53 @@ export const Navbar: React.FC = () => {
                   {isActive && (
                     <motion.div
                       layoutId="activePill"
-                      transition={{ type: 'spring', damping: 26, stiffness: 380 }}
-                      className="absolute inset-0 rounded-full bg-[var(--surface)] border border-[var(--border)] shadow-sm"
+                      transition={{ type: 'spring', damping: 28, stiffness: 360 }}
+                      className="absolute inset-0 rounded-full bg-[var(--surface)] border border-[var(--border)]"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
-                </motion.button>
+                </button>
               );
             })}
           </div>
         </nav>
 
-        {/* Right Column: Contact CTA & Mobile Hamburger */}
-        <div className="flex items-center justify-end gap-2.5">
-          {/* Contact CTA */}
-          <motion.a
+        {/* Right: Direct Contact & Mobile Trigger */}
+        <div className="flex items-center justify-end gap-2">
+          <a
             href="#contact"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('contact');
             }}
-            whileHover={{ scale: 1.05, y: -1 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.2, ease: SHARED_EASE }}
-            className="hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-[10px] btn-secondary text-xs font-semibold focus-visible:ring-2 focus-visible:ring-[var(--accent)] group shadow-sm hover:shadow-[0_0_15px_rgba(34,211,238,0.2)]"
+            className="hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-[10px] btn-secondary text-xs font-medium group"
           >
             <span>Contact</span>
-            <ArrowUpRightIcon className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-          </motion.a>
+            <ArrowUpRightIcon className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" />
+          </a>
 
-          {/* Mobile Menu Hamburger (Touch target >= 44px) */}
-          <motion.button
+          <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.92 }}
-            transition={{ duration: 0.15 }}
-            className="md:hidden w-11 h-11 rounded-[10px] btn-icon text-[var(--text)] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
+            className="md:hidden w-11 h-11 rounded-[10px] btn-icon text-[var(--text)] flex items-center justify-center cursor-pointer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <XIcon size={20} /> : <MenuIcon size={20} />}
-          </motion.button>
+          </button>
         </div>
       </div>
 
-      {/* Mobile Drawer (Accessible modal with focus trapping & glass UI) */}
+      {/* Accessible Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             ref={mobileMenuRef}
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: SHARED_EASE }}
-            className="md:hidden fixed inset-x-0 top-[60px] bg-[var(--bg)]/95 backdrop-blur-3xl border-b border-white/10 shadow-2xl p-6 select-none z-50"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: SHARED_EASE }}
+            className="md:hidden fixed inset-x-0 top-[60px] bg-[var(--bg)]/95 backdrop-blur-2xl border-b border-[var(--border)] p-5 z-50"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
@@ -298,39 +252,36 @@ export const Navbar: React.FC = () => {
               {SITE_DATA.nav.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
-                  <motion.button
+                  <button
                     key={item.id}
                     type="button"
                     onClick={() => handleNavClick(item.id)}
-                    whileHover={{ x: 4 }}
-                    whileTap={{ scale: 0.97 }}
-                    className={`flex items-center justify-between w-full p-3.5 rounded-xl text-left text-sm font-medium transition-colors duration-150 ${
+                    className={`flex items-center justify-between w-full px-4 py-3 rounded-xl text-left text-sm font-medium transition-colors duration-150 cursor-pointer ${
                       isActive
-                        ? 'glass-subcard text-[var(--accent)] !border-cyan-400/40 font-semibold'
+                        ? 'hud-subpanel text-[var(--accent)] !border-[var(--accent)]/40 font-semibold'
                         : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-white/[0.04]'
                     }`}
                   >
-                    <span className="flex-1 text-sm">{item.label}</span>
+                    <span>{item.label}</span>
                     {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shadow-[0_0_8px_var(--accent)]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
                     )}
-                  </motion.button>
+                  </button>
                 );
               })}
 
-              <div className="pt-4 mt-2 border-t border-white/10">
-                <motion.a
+              <div className="pt-3 mt-1 border-t border-[var(--border)]">
+                <a
                   href="#contact"
                   onClick={(e) => {
                     e.preventDefault();
                     handleNavClick('contact');
                   }}
-                  whileTap={{ scale: 0.96 }}
-                  className="w-full btn-primary py-3.5 px-4 text-center text-sm font-semibold rounded-xl flex items-center justify-center gap-2 shadow-lg"
+                  className="w-full btn-primary py-3 px-4 text-sm rounded-xl flex items-center justify-center gap-2"
                 >
-                  <span>Contact Touzeeh</span>
+                  <span>Contact</span>
                   <ArrowUpRightIcon className="w-4 h-4" />
-                </motion.a>
+                </a>
               </div>
             </div>
           </motion.div>
