@@ -43,8 +43,6 @@ export const Navbar: React.FC = () => {
         const liquidGL = liquidGLModule.default;
         if (!isMountedRef.current || !liquidGL) return;
 
-        const isLight = document.documentElement.classList.contains('light');
-
         const instance = liquidGL({
           target: '#navbar-pill-lens',
           content: false,
@@ -57,7 +55,7 @@ export const Navbar: React.FC = () => {
           shadow: false,
           specular: true,
           reveal: 'none',
-          tint: isLight ? 'rgba(255, 255, 255, 0.3)' : 'rgba(14, 20, 36, 0.35)',
+          tint: 'rgba(14, 20, 36, 0.40)',
         });
         if (!isMountedRef.current) {
           instance?.destroy?.();
@@ -72,17 +70,8 @@ export const Navbar: React.FC = () => {
 
     initLiquidGL();
 
-    const themeObserver = new MutationObserver(() => {
-      if (lensRef.current?.setTint) {
-        const isLight = document.documentElement.classList.contains('light');
-        lensRef.current.setTint(isLight ? 'rgba(255, 255, 255, 0.45)' : 'rgba(14, 20, 36, 0.45)');
-      }
-    });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
-
     return () => {
       isMountedRef.current = false;
-      themeObserver.disconnect();
       try {
         lensRef.current?.destroy?.();
         lensRef.current = null;
@@ -120,9 +109,7 @@ export const Navbar: React.FC = () => {
           }
         }
       }
-      if (closestId) {
-        setActiveSection(closestId);
-      }
+      setActiveSection(closestId);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });

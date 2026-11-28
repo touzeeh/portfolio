@@ -100,7 +100,7 @@ export const ProjectsSection: React.FC = () => {
                 )}
 
                 {/* Hackathon 1st Place Pill Overlay */}
-                <div className="glass-pill absolute top-3 left-3 z-10 flex items-center gap-1.5 px-3 py-1 rounded-md border border-amber-400/50 text-xs font-mono font-bold text-amber-300 shadow-lg">
+                <div className="glass-pill absolute top-3 right-3 z-10 flex items-center gap-1.5 px-3 py-1 rounded-md border border-amber-400/50 text-xs font-mono font-bold text-amber-300 shadow-lg">
                   <TrophyIcon className="w-3.5 h-3.5 text-amber-400" />
                   <span>1st Place Winner • Spatial Health</span>
                 </div>

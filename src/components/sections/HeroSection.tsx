@@ -2,12 +2,14 @@
 
 import React, { useEffect, useSyncExternalStore } from 'react';
 import { motion, useReducedMotion, useSpring } from 'framer-motion';
-import Image from 'next/image';
 import { PERSONAL_INFO } from '@/data/portfolioData';
 import {
   FileTextIcon,
   ArrowUpRightIcon,
   TrophyIcon,
+  GithubIcon,
+  LinkedinIcon,
+  GmailIcon,
 } from '@/components/ui/Icons';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { DURATION, EASE } from '@/lib/motion';
@@ -190,7 +192,7 @@ export const HeroSection: React.FC = () => {
             <span>Resume</span>
           </MagneticButton>
 
-          {/* Social Icon Buttons (with official downloaded logos) */}
+          {/* Social Icon Buttons (with official brand logos) */}
           <div className="flex items-center justify-center gap-2 mt-1 sm:mt-0 sm:ml-2">
             <MagneticButton
               href={PERSONAL_INFO.github}
@@ -200,13 +202,7 @@ export const HeroSection: React.FC = () => {
               aria-label="GitHub Profile"
               title="GitHub Profile"
             >
-              <Image
-                src="/icons/github.png"
-                alt="GitHub"
-                width={19}
-                height={19}
-                className="w-[19px] h-[19px] object-contain opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all"
-              />
+              <GithubIcon size={20} className="group-hover:scale-110 transition-transform text-white" />
             </MagneticButton>
 
             <MagneticButton
@@ -217,13 +213,7 @@ export const HeroSection: React.FC = () => {
               aria-label="LinkedIn Profile"
               title="LinkedIn Profile"
             >
-              <Image
-                src="/icons/linkedin.png"
-                alt="LinkedIn"
-                width={18}
-                height={18}
-                className="w-[18px] h-[18px] object-contain opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all"
-              />
+              <LinkedinIcon size={20} className="group-hover:scale-110 transition-transform" />
             </MagneticButton>
 
             <MagneticButton
@@ -232,13 +222,7 @@ export const HeroSection: React.FC = () => {
               aria-label="Send direct email"
               title="Send direct email"
             >
-              <Image
-                src="/icons/gmail.png"
-                alt="Gmail"
-                width={18}
-                height={18}
-                className="w-[18px] h-[18px] object-contain opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all"
-              />
+              <GmailIcon size={20} className="group-hover:scale-110 transition-transform" />
             </MagneticButton>
           </div>
         </motion.div>

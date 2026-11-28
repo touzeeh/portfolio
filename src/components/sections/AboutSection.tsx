@@ -90,7 +90,7 @@ export const AboutSection: React.FC = () => {
           >
             <div className="space-y-6">
               <h3 className="font-display text-lg font-bold text-[var(--text)]">
-                Education &amp; Availability
+                Education &amp; Focus
               </h3>
 
               <div className="space-y-4">
@@ -116,7 +116,7 @@ export const AboutSection: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Location & Relocation */}
+                {/* Location & Collaboration */}
                 <div className="flex items-start gap-3.5 group">
                   <motion.div
                     whileHover={{ scale: 1.1, rotate: -5 }}
@@ -126,17 +126,17 @@ export const AboutSection: React.FC = () => {
                     <MapPinIcon className="w-5 h-5" />
                   </motion.div>
                   <div>
-                    <h4 className="text-sm font-semibold text-[var(--text)]">Location</h4>
+                    <h4 className="text-sm font-semibold text-[var(--text)]">Location &amp; Work</h4>
                     <p className="text-xs text-[var(--text-muted)] mt-0.5">
                       {PERSONAL_INFO.location}
                     </p>
                     <p className="text-xs text-[var(--text-muted)] mt-1">
-                      Open to remote and on-site relocation
+                      Open to remote &amp; global collaborative engineering
                     </p>
                   </div>
                 </div>
 
-                {/* Internship Window */}
+                {/* Core Focus Specialization */}
                 <div className="flex items-start gap-3.5 group">
                   <motion.div
                     whileHover={{ scale: 1.1, rotate: 5 }}
@@ -146,12 +146,12 @@ export const AboutSection: React.FC = () => {
                     <TerminalIcon className="w-5 h-5" />
                   </motion.div>
                   <div>
-                    <h4 className="text-sm font-semibold text-[var(--text)]">Internship Window</h4>
+                    <h4 className="text-sm font-semibold text-[var(--text)]">Core Specialization</h4>
                     <p className="text-xs text-emerald-300 mt-0.5 font-medium">
-                      Available for Summer 2027 internships
+                      Interactive 3D WebGL &amp; Full-Stack Systems
                     </p>
                     <p className="text-xs text-slate-400 mt-1">
-                      Full-Stack &amp; Frontend Web Engineering
+                      Spatial pathfinding, A* graph routing &amp; Python APIs
                     </p>
                   </div>
                 </div>

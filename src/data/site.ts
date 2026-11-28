@@ -61,7 +61,7 @@ export interface NavItem {
 
 export const SITE_DATA = {
   personal: {
-    fullName: 'Touzeeh Ahmed',
+    fullName: 'Touzeeh',
     legalName: 'Mohammed Touzeeh Ahmed',
     shortName: 'Touzeeh',
     title: 'Full-Stack Developer & Three.js Engineer',
@@ -73,7 +73,7 @@ export const SITE_DATA = {
     resumeUrl: '/Touzeeh_Ahmed_Resume.pdf',
     location: 'Bhopal, Madhya Pradesh, India',
     degree: 'BTech in Computer Science & Engineering',
-    availability: 'Available for Summer 2027 internships (Remote & On-site)',
+    availability: 'Building high-performance 3D WebGL interfaces and full-stack systems',
     highlightAward: {
       placement: '1st Place Winner',
       eventName: 'Smart Health Hackathon 2025',

@@ -1,7 +1,7 @@
 import type { Project, SkillCategory, ExperienceItem, NavSection, WinItem } from '../types';
 
 export const PERSONAL_INFO = {
-  fullName: 'Touzeeh Ahmed',
+  fullName: 'Touzeeh',
   legalName: 'Mohammed Touzeeh Ahmed', // Preserved for formal resume only
   shortName: 'Touzeeh',
   title: 'Full-Stack & 3D Web Developer',
@@ -24,7 +24,7 @@ export const PERSONAL_INFO = {
   graduatingYear: '',
   degree: 'Bachelor of Technology in Computer Science & Engineering',
   year: '2nd Year',
-  status: 'Available for Summer 2027 internships (Remote & On-site)',
+  status: 'Building high-performance 3D WebGL interfaces and full-stack systems',
 };
 
 // Navigation sequence

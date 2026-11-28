@@ -2,9 +2,8 @@
 
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import Image from 'next/image';
 import { PERSONAL_INFO } from '@/data/portfolioData';
-import { CheckIcon, CopyIcon } from '@/components/ui/Icons';
+import { CheckIcon, CopyIcon, GmailIcon, GithubIcon, LinkedinIcon } from '@/components/ui/Icons';
 import { TiltCard } from '@/components/ui/TiltCard';
 import {
   scrollRevealVariants,
@@ -317,7 +316,7 @@ export const ContactSection: React.FC = () => {
                       className="flex items-center gap-3.5 flex-1 min-w-0"
                     >
                       <div className="p-2.5 rounded-lg bg-cyan-600/15 text-[var(--accent)] shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform flex items-center justify-center">
-                        <Image src="/icons/gmail.png" alt="Gmail" width={16} height={16} className="w-4 h-4 object-contain" />
+                        <GmailIcon size={18} className="w-[18px] h-[18px]" />
                       </div>
                       <div className="truncate">
                         <span className="text-xs font-mono text-[var(--text-muted)] block">Email Address</span>
@@ -362,7 +361,7 @@ export const ContactSection: React.FC = () => {
                   className="glass-subcard flex items-center gap-3.5 p-3.5 rounded-xl hover:border-slate-400/40 transition-all group"
                 >
                   <div className="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform flex items-center justify-center">
-                    <Image src="/icons/github.png" alt="GitHub" width={16} height={16} className="w-4 h-4 object-contain" />
+                    <GithubIcon size={18} className="w-[18px] h-[18px] text-white" />
                   </div>
                   <div>
                     <span className="text-xs font-mono text-[var(--text-muted)] block">GitHub</span>
@@ -383,7 +382,7 @@ export const ContactSection: React.FC = () => {
                   className="glass-subcard flex items-center gap-3.5 p-3.5 rounded-xl hover:border-violet-400/50 transition-all group"
                 >
                   <div className="p-2.5 rounded-lg bg-violet-600/15 text-violet-400 shrink-0 group-hover:scale-110 group-hover:-rotate-6 transition-transform flex items-center justify-center">
-                    <Image src="/icons/linkedin.png" alt="LinkedIn" width={16} height={16} className="w-4 h-4 object-contain" />
+                    <LinkedinIcon size={18} className="w-[18px] h-[18px]" />
                   </div>
                   <div>
                     <span className="text-xs font-mono text-[var(--text-muted)] block">LinkedIn</span>

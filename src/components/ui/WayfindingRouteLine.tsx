@@ -48,9 +48,7 @@ export const WayfindingRouteLine: React.FC = () => {
           }
         }
       }
-      if (closestId) {
-        setActiveSection(closestId);
-      }
+      setActiveSection(closestId);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
