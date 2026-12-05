@@ -3,9 +3,8 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { SITE_DATA } from '@/data/site';
-import { StageViewport3D } from '@/components/3d/StageViewport3D';
+import { SnowCap } from '@/components/winter/SnowDecor';
 import { CheckIcon, CopyIcon, GmailIcon, GithubIcon, LinkedinIcon } from '@/components/ui/Icons';
-import { TiltCard } from '@/components/ui/TiltCard';
 import { scrollRevealVariants, VIEWPORT_CONFIG, SHARED_EASE } from '@/lib/animations';
 
 export const ContactSection: React.FC = () => {
@@ -94,7 +93,7 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto space-y-8">
+    <section id="contact" className="scroll-mt-20 py-12 sm:py-20 px-4 sm:px-6 max-w-5xl mx-auto space-y-6">
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -106,222 +105,215 @@ export const ContactSection: React.FC = () => {
         </h2>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Form (7 cols) */}
-        <div className="lg:col-span-7">
-          <TiltCard className="hud-panel p-5 sm:p-7 rounded-2xl h-full">
-            {status === 'success' ? (
-              <motion.div
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.25, ease: SHARED_EASE }}
-                className="text-center py-10 space-y-4"
+        <div className="lg:col-span-7 frost-card p-5 sm:p-7 rounded-2xl h-full">
+          <SnowCap variant="wide" />
+
+          {status === 'success' ? (
+            <motion.div
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.25, ease: SHARED_EASE }}
+              className="text-center py-10 space-y-4"
+            >
+              <div className="w-12 h-12 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-400 flex items-center justify-center mx-auto">
+                <CheckIcon className="w-6 h-6" />
+              </div>
+              <h3 className="font-display text-xl font-semibold text-[var(--text)]">
+                Message Sent
+              </h3>
+              <p className="text-sm text-[var(--text-muted)]">
+                Delivered to {SITE_DATA.personal.email}.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setStatus('idle');
+                  setStatusMessage('');
+                }}
+                className="btn-secondary text-xs"
               >
-                <div className="w-12 h-12 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-400 flex items-center justify-center mx-auto">
-                  <CheckIcon className="w-6 h-6" />
-                </div>
-                <h3 className="font-display text-xl font-semibold text-[var(--text)]">
-                  Message Sent
-                </h3>
-                <p className="text-sm text-[var(--text-muted)]">
-                  Delivered to {SITE_DATA.personal.email}.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setStatus('idle');
-                    setStatusMessage('');
-                  }}
-                  className="btn-secondary text-xs"
-                >
-                  Send another
-                </button>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+                Send another
+              </button>
+            </motion.div>
+          ) : (
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label htmlFor="name" className="text-xs font-mono text-[var(--text-muted)]">
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      onBlur={() => handleBlur('name')}
-                      required
-                      placeholder="Your name"
-                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#070b15]/75 border ${
-                        touched.name && errors.name
-                          ? 'border-rose-400/80'
-                          : 'border-[var(--border)] focus:border-[var(--accent)]'
-                      } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)]/60 focus:outline-none transition-[border-color] duration-150`}
-                    />
-                    {touched.name && errors.name && (
-                      <p className="text-xs text-rose-400 font-mono">{errors.name}</p>
-                    )}
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="email" className="text-xs font-mono text-[var(--text-muted)]">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      onBlur={() => handleBlur('email')}
-                      required
-                      placeholder="you@domain.com"
-                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#070b15]/75 border ${
-                        touched.email && errors.email
-                          ? 'border-rose-400/80'
-                          : 'border-[var(--border)] focus:border-[var(--accent)]'
-                      } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)]/60 focus:outline-none transition-[border-color] duration-150`}
-                    />
-                    {touched.email && errors.email && (
-                      <p className="text-xs text-rose-400 font-mono">{errors.email}</p>
-                    )}
-                  </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="name" className="text-xs font-mono text-[var(--text-muted)]">
+                    Name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    onBlur={() => handleBlur('name')}
+                    required
+                    placeholder="Your name"
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-[#070c17]/75 border ${
+                      touched.name && errors.name
+                        ? 'border-rose-400/80'
+                        : 'border-[var(--border)] focus:border-[var(--accent)]'
+                    } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)]/60 focus:outline-none transition-[border-color] duration-150`}
+                  />
+                  {touched.name && errors.name && (
+                    <p className="text-xs text-rose-400 font-mono">{errors.name}</p>
+                  )}
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="message" className="text-xs font-mono text-[var(--text-muted)]">
-                    Message
+                  <label htmlFor="email" className="text-xs font-mono text-[var(--text-muted)]">
+                    Email
                   </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
                     onChange={handleChange}
-                    onBlur={() => handleBlur('message')}
+                    onBlur={() => handleBlur('email')}
                     required
-                    rows={4}
-                    placeholder="Role, project, or question"
-                    className={`w-full px-3.5 py-2.5 rounded-xl bg-[#070b15]/75 border ${
-                      touched.message && errors.message
+                    placeholder="you@domain.com"
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-[#070c17]/75 border ${
+                      touched.email && errors.email
                         ? 'border-rose-400/80'
                         : 'border-[var(--border)] focus:border-[var(--accent)]'
-                    } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)]/60 focus:outline-none transition-[border-color] duration-150 resize-none`}
+                    } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)]/60 focus:outline-none transition-[border-color] duration-150`}
                   />
-                  {touched.message && errors.message && (
-                    <p className="text-xs text-rose-400 font-mono">{errors.message}</p>
+                  {touched.email && errors.email && (
+                    <p className="text-xs text-rose-400 font-mono">{errors.email}</p>
                   )}
                 </div>
+              </div>
 
-                {status === 'error' && (
-                  <p className="text-xs text-rose-400 font-mono">{statusMessage}</p>
+              <div className="space-y-1.5">
+                <label htmlFor="message" className="text-xs font-mono text-[var(--text-muted)]">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  onBlur={() => handleBlur('message')}
+                  required
+                  rows={4}
+                  placeholder="Role, project, or question"
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-[#070c17]/75 border ${
+                    touched.message && errors.message
+                      ? 'border-rose-400/80'
+                      : 'border-[var(--border)] focus:border-[var(--accent)]'
+                  } text-[var(--text)] text-sm placeholder:text-[var(--text-muted)]/60 focus:outline-none transition-[border-color] duration-150 resize-none`}
+                />
+                {touched.message && errors.message && (
+                  <p className="text-xs text-rose-400 font-mono">{errors.message}</p>
                 )}
+              </div>
 
-                <button
-                  type="submit"
-                  disabled={status === 'loading'}
-                  className={`btn-primary w-full text-sm ${
-                    status === 'loading' ? 'opacity-70 cursor-wait' : ''
-                  }`}
-                >
-                  {status === 'loading' ? 'Sending...' : 'Send Message'}
-                </button>
-              </form>
-            )}
-          </TiltCard>
+              {status === 'error' && (
+                <p className="text-xs text-rose-400 font-mono">{statusMessage}</p>
+              )}
+
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className={`btn-primary w-full text-sm ${
+                  status === 'loading' ? 'opacity-70 cursor-wait' : ''
+                }`}
+              >
+                {status === 'loading' ? 'Sending...' : 'Send Message'}
+              </button>
+            </form>
+          )}
         </div>
 
         {/* Direct Links (5 cols) */}
-        <div className="lg:col-span-5">
-          <div className="hud-panel p-5 sm:p-7 rounded-2xl h-full flex flex-col justify-between gap-4">
-            <div className="space-y-3">
-              {/* Gmail with Copy */}
-              <div className="hud-subpanel flex items-center justify-between p-3.5 rounded-xl">
-                <a
-                  href={`mailto:${SITE_DATA.personal.email}`}
-                  className="flex items-center gap-3 flex-1 min-w-0 group"
-                >
-                  <div className="w-9 h-9 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center shrink-0">
-                    <GmailIcon size={18} />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[11px] font-mono text-[var(--text-muted)] block">Email</span>
-                    <span className="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors truncate block">
-                      {SITE_DATA.personal.email}
-                    </span>
-                  </div>
-                </a>
+        <div className="lg:col-span-5 frost-card p-5 sm:p-7 rounded-2xl h-full flex flex-col justify-between gap-4">
+          <SnowCap variant="compact" />
 
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="ml-2 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text)] inline-flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer"
-                  aria-label="Copy email address"
-                >
-                  {copied ? (
-                    <>
-                      <CheckIcon className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <CopyIcon className="w-3.5 h-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
+          <div className="space-y-3">
+            {/* Gmail with Copy */}
+            <div className="frost-subcard flex items-center justify-between p-3.5 rounded-xl">
+              <a
+                href={`mailto:${SITE_DATA.personal.email}`}
+                className="flex items-center gap-3 flex-1 min-w-0 group"
+              >
+                <div className="w-9 h-9 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                  <GmailIcon size={18} />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[11px] font-mono text-[var(--text-muted)] block">Email</span>
+                  <span className="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors truncate block">
+                    {SITE_DATA.personal.email}
+                  </span>
+                </div>
+              </a>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="ml-2 px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text)] inline-flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer"
+                aria-label="Copy email address"
+              >
+                {copied ? (
+                  <>
+                    <CheckIcon className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="text-emerald-400">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <CopyIcon className="w-3.5 h-3.5" />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            {/* GitHub */}
+            <a
+              href={SITE_DATA.personal.github}
+              target="_blank"
+              rel="noreferrer"
+              className="frost-subcard flex items-center gap-3 p-3.5 rounded-xl hover:border-[var(--accent)]/50 transition-colors group"
+            >
+              <div className="w-9 h-9 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                <GithubIcon size={18} />
               </div>
+              <div className="min-w-0">
+                <span className="text-[11px] font-mono text-[var(--text-muted)] block">GitHub</span>
+                <span className="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors truncate block">
+                  github.com/{SITE_DATA.personal.githubHandle}
+                </span>
+              </div>
+            </a>
 
-              {/* GitHub */}
-              <a
-                href={SITE_DATA.personal.github}
-                target="_blank"
-                rel="noreferrer"
-                className="hud-subpanel flex items-center gap-3 p-3.5 rounded-xl hover:border-[var(--accent)]/50 transition-colors group"
-              >
-                <div className="w-9 h-9 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center shrink-0">
-                  <GithubIcon size={18} />
-                </div>
-                <div className="min-w-0">
-                  <span className="text-[11px] font-mono text-[var(--text-muted)] block">GitHub</span>
-                  <span className="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors truncate block">
-                    github.com/{SITE_DATA.personal.githubHandle}
-                  </span>
-                </div>
-              </a>
+            {/* LinkedIn */}
+            <a
+              href={SITE_DATA.personal.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="frost-subcard flex items-center gap-3 p-3.5 rounded-xl hover:border-[var(--accent)]/50 transition-colors group"
+            >
+              <div className="w-9 h-9 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                <LinkedinIcon size={18} />
+              </div>
+              <div className="min-w-0">
+                <span className="text-[11px] font-mono text-[var(--text-muted)] block">LinkedIn</span>
+                <span className="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors truncate block">
+                  linkedin.com/in/{SITE_DATA.personal.linkedinHandle}
+                </span>
+              </div>
+            </a>
+          </div>
 
-              {/* LinkedIn */}
-              <a
-                href={SITE_DATA.personal.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="hud-subpanel flex items-center gap-3 p-3.5 rounded-xl hover:border-[var(--accent)]/50 transition-colors group"
-              >
-                <div className="w-9 h-9 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center shrink-0">
-                  <LinkedinIcon size={18} />
-                </div>
-                <div className="min-w-0">
-                  <span className="text-[11px] font-mono text-[var(--text-muted)] block">LinkedIn</span>
-                  <span className="text-sm font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors truncate block">
-                    linkedin.com/in/{SITE_DATA.personal.linkedinHandle}
-                  </span>
-                </div>
-              </a>
-            </div>
-
-            <div className="relative h-28 rounded-xl border border-[var(--border)] bg-transparent overflow-hidden">
-              <StageViewport3D projectId="signal" cameraZ={4.6} interactiveDrag={false} />
-              <span className="absolute bottom-2 left-2.5 text-[10px] font-mono text-[var(--accent)] px-2 py-0.5 rounded bg-[var(--surface)]/80 border border-[var(--border)]">
-                Transceiver · Active
-              </span>
-            </div>
-
-            <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
-              <span>Location</span>
-              <span className="text-[var(--text)]">{SITE_DATA.personal.location}</span>
-            </div>
+          <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
+            <span>Location</span>
+            <span className="text-[var(--text)]">{SITE_DATA.personal.location}</span>
           </div>
         </div>
       </div>

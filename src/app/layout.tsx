@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#050811',
+  themeColor: '#060a13',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
@@ -105,7 +105,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased selection:bg-cyan-400/20 selection:text-cyan-200">
+      <body className="antialiased selection:bg-sky-300/20 selection:text-sky-100">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:bg-[var(--surface-2)] focus:text-[var(--text)] focus:border focus:border-[var(--accent)] focus:rounded-lg focus:shadow-xl focus:outline-none text-sm font-medium"

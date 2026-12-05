@@ -6,8 +6,8 @@ import { GithubIcon, LinkedinIcon, GmailIcon } from '@/components/ui/Icons';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="relative z-10 border-t border-[var(--border)] py-7 px-4 sm:px-6 bg-[var(--surface)]/70 backdrop-blur-md text-[var(--text-muted)] text-xs">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+    <footer className="relative z-10 border-t border-sky-200/15 py-7 px-4 sm:px-6 bg-[#09101f] text-[var(--text-muted)] text-xs">
+      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="font-mono">
           © 2026 <span className="text-[var(--text)] font-medium">{SITE_DATA.personal.fullName}</span>
         </p>

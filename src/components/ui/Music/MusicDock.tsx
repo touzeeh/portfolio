@@ -118,7 +118,7 @@ export const MusicDock: React.FC = () => {
                 opacity: 0.35 + audioLevel * 0.55,
               }}
               transition={{ duration: 0.08, ease: 'linear' }}
-              className="absolute -inset-1 rounded-full border border-cyan-400 shadow-[0_0_16px_rgba(34,211,238,0.7)] pointer-events-none"
+              className="absolute -inset-1 rounded-full border border-sky-300 shadow-[0_0_14px_rgba(125,211,252,0.45)] pointer-events-none"
               aria-hidden="true"
             />
           )}
@@ -145,7 +145,7 @@ export const MusicDock: React.FC = () => {
             transition={{ duration: 0.18, ease: SHARED_EASE }}
             className={`relative w-7 h-7 rounded-full flex items-center justify-center bg-transparent transition-[border-color,color,box-shadow,opacity] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer touch-manipulation after:absolute after:-inset-2.5 after:content-[''] ${
               isPlaying
-                ? 'border border-[var(--accent)]/60 text-[var(--accent)] shadow-[0_0_12px_rgba(34,211,238,0.25)]'
+                ? 'border border-[var(--accent)]/60 text-[var(--accent)] shadow-[0_0_12px_rgba(125,211,252,0.25)]'
                 : 'border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--accent)]/50 opacity-60'
             }`}
             aria-label={isPlaying ? 'Pause music' : 'Play music'}

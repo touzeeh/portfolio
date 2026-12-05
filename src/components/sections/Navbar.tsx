@@ -55,7 +55,7 @@ export const Navbar: React.FC = () => {
           shadow: false,
           specular: true,
           reveal: 'none',
-          tint: 'rgba(11, 16, 29, 0.45)',
+          tint: 'rgba(11, 19, 36, 0.50)',
         });
         if (!isMountedRef.current) {
           instance?.destroy?.();
@@ -161,7 +161,7 @@ export const Navbar: React.FC = () => {
         aria-hidden="true"
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-[1fr_auto_1fr] items-center">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-[1fr_auto_1fr] items-center">
         {/* Left: Music Dock */}
         <div className="min-w-0 flex items-center pr-3">
           <MusicDock />
@@ -258,7 +258,7 @@ export const Navbar: React.FC = () => {
                     onClick={() => handleNavClick(item.id)}
                     className={`flex items-center justify-between w-full px-4 py-3 rounded-xl text-left text-sm font-medium transition-colors duration-150 cursor-pointer ${
                       isActive
-                        ? 'hud-subpanel text-[var(--accent)] !border-[var(--accent)]/40 font-semibold'
+                        ? 'frost-subcard text-[var(--accent)] !border-[var(--accent)]/40 font-semibold'
                         : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-white/[0.04]'
                     }`}
                   >

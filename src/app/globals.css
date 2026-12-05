@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #050811;
-  --color-surface: #0b101d;
-  --color-surface-2: #121a2d;
-  --color-border: rgba(148, 163, 184, 0.14);
-  --color-text: #f1f5f9;
+  --color-bg: #060a13;
+  --color-surface: #0b1324;
+  --color-surface-2: #111c33;
+  --color-border: rgba(224, 242, 254, 0.14);
+  --color-text: #f8fafc;
   --color-text-muted: #94a3b8;
-  --color-accent: #22d3ee;
+  --color-accent: #7dd3fc;
   --color-award: #fbbf24;
   --font-display: var(--font-display), system-ui, sans-serif;
   --font-sans: var(--font-body), system-ui, sans-serif;
@@ -16,21 +16,19 @@
 
 @layer base {
   :root {
-    --bg: #050811;
-    --surface: #0b101d;
-    --surface-2: #121a2d;
-    --border: rgba(148, 163, 184, 0.14);
-    --border-bright: rgba(226, 232, 240, 0.24);
-    --text: #f1f5f9;
+    --bg: #060a13;
+    --surface: #0b1324;
+    --surface-2: #111c33;
+    --border: rgba(224, 242, 254, 0.14);
+    --border-frost: rgba(224, 242, 254, 0.34);
+    --text: #f8fafc;
     --text-muted: #94a3b8;
-    --accent: #22d3ee;
+    --accent: #7dd3fc;
     --award: #fbbf24;
 
-    --btn-primary-bg: #f1f5f9;
-    --btn-primary-text: #050811;
-    --btn-primary-hover-bg: #ffffff;
-
-    --blueprint-line: rgba(34, 211, 238, 0.14);
+    --btn-primary-bg: #f8fafc;
+    --btn-primary-text: #060a13;
+    --btn-primary-hover-bg: #e0f2fe;
   }
 
   *, *::before, *::after {
@@ -97,7 +95,7 @@
     background: var(--bg);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.25);
+    background: rgba(148, 163, 184, 0.28);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -105,70 +103,79 @@
   }
 }
 
-/* Spatial HUD Plane (3D Glass Panels floating cleanly over live WebGL) */
-.hud-panel {
+/* Polar Moonlight Backdrop */
+.winter-sky {
+  background-image:
+    radial-gradient(ellipse 75% 42% at 50% -5%, rgba(125, 211, 252, 0.09), transparent 72%),
+    radial-gradient(ellipse 50% 35% at 85% 45%, rgba(186, 230, 253, 0.05), transparent 65%);
+}
+
+/* Frosted Snow-Dusted Glass Cards (pure 2D glass, zero 3D tilt) */
+.frost-card {
   position: relative;
   background: linear-gradient(
-    145deg,
-    rgba(11, 16, 29, 0.72) 0%,
-    rgba(7, 11, 21, 0.62) 100%
+    180deg,
+    rgba(224, 242, 254, 0.07) 0%,
+    rgba(13, 21, 38, 0.72) 24%,
+    rgba(8, 13, 25, 0.78) 100%
   );
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid var(--border);
+  border-top: 1px solid var(--border-frost);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-    0 20px 44px -12px rgba(0, 0, 0, 0.72);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 12px 24px -18px rgba(224, 242, 254, 0.28),
+    0 18px 40px -14px rgba(2, 6, 17, 0.72);
   transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
               background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+              transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) {
-  .hud-panel:hover {
-    border-color: rgba(34, 211, 238, 0.32);
-    border-top-color: rgba(255, 255, 255, 0.26);
+  .frost-card:hover {
+    border-color: rgba(125, 211, 252, 0.38);
+    border-top-color: rgba(248, 250, 252, 0.52);
   }
 }
 
-.hud-subpanel {
-  background: rgba(8, 12, 22, 0.64);
+.frost-subcard {
+  background: rgba(8, 13, 25, 0.64);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(224, 242, 254, 0.12);
+  border-top: 1px solid rgba(248, 250, 252, 0.22);
 }
 
 .glass-modal {
   background: linear-gradient(
-    145deg,
-    rgba(13, 19, 34, 0.94) 0%,
-    rgba(7, 11, 21, 0.96) 100%
+    165deg,
+    rgba(15, 24, 42, 0.95) 0%,
+    rgba(6, 10, 19, 0.97) 100%
   );
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  border: 1px solid rgba(224, 242, 254, 0.18);
+  border-top: 1px solid rgba(248, 250, 252, 0.34);
+  box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.85);
 }
 
 .glass-pill {
-  background: rgba(11, 16, 29, 0.68);
+  background: rgba(11, 19, 36, 0.72);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(224, 242, 254, 0.16);
+  border-top: 1px solid rgba(248, 250, 252, 0.28);
 }
 
 @media (max-width: 640px) {
-  .hud-panel {
-    backdrop-filter: blur(12px) saturate(135%);
-    -webkit-backdrop-filter: blur(12px) saturate(135%);
+  .frost-card {
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
   }
 }
 
-/* Tactile Control System */
+/* Crisp Snow-White & Glacial Controls */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -188,15 +195,15 @@
               box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
   text-decoration: none;
-  border: 1px solid transparent;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
 @media (hover: hover) {
   .btn-primary:hover {
     background-color: var(--btn-primary-hover-bg);
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 10px 24px -6px rgba(186, 230, 253, 0.22);
   }
 }
 
@@ -212,9 +219,9 @@
   min-height: 44px;
   padding: 0.625rem 1.125rem;
   border-radius: 10px;
-  background: rgba(14, 21, 38, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(14, 22, 42, 0.74);
+  border: 1px solid rgba(224, 242, 254, 0.18);
+  border-top: 1px solid rgba(248, 250, 252, 0.3);
   color: var(--text);
   font-weight: 500;
   font-size: 0.9375rem;
@@ -231,8 +238,8 @@
 
 @media (hover: hover) {
   .btn-secondary:hover {
-    border-color: rgba(34, 211, 238, 0.45);
-    background: rgba(20, 29, 52, 0.84);
+    border-color: rgba(125, 211, 252, 0.5);
+    background: rgba(20, 32, 58, 0.85);
     transform: translateY(-2px);
   }
 }
@@ -250,9 +257,9 @@
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: rgba(14, 21, 38, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(14, 22, 42, 0.74);
+  border: 1px solid rgba(224, 242, 254, 0.18);
+  border-top: 1px solid rgba(248, 250, 252, 0.28);
   color: var(--text-muted);
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
@@ -283,15 +290,15 @@
   font-weight: 500;
   padding: 0.25rem 0.625rem;
   border-radius: 8px;
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 25, 46, 0.72);
+  border: 1px solid rgba(224, 242, 254, 0.16);
   color: var(--text);
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 @media (hover: hover) {
   .tech-chip:hover {
-    border-color: rgba(34, 211, 238, 0.45);
+    border-color: rgba(125, 211, 252, 0.5);
     color: #ffffff;
   }
 }

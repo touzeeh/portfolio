@@ -4,14 +4,14 @@ export interface SiteMetric {
 }
 
 export interface SiteProject {
-  id: 'innersight' | 'karigarkart' | 'routeguard';
+  id: string;
   title: string;
   summary: string;
   stack: string[];
   metrics: SiteMetric[];
+  highlight?: string;
   links: {
     codeUrl?: string;
-    liveUrl?: string;
   };
 }
 
@@ -42,8 +42,9 @@ export const SITE_DATA = {
     fullName: 'Touzeeh',
     legalName: 'Mohammed Touzeeh Ahmed',
     shortName: 'Touzeeh',
-    title: 'Full-Stack & Three.js Engineer',
-    headline: 'Full-stack & Three.js engineer. Spatial WebGL interfaces and Python backends.',
+    title: 'Full-Stack Engineer',
+    headline: 'Full-stack engineer building fast web interfaces and Python backends.',
+    profileLine: 'BTech CSE · 2nd Year · Bhopal, India',
     email: 'touzeeh@engineer.com',
     github: 'https://github.com/touzeeh',
     githubHandle: 'touzeeh',
@@ -54,13 +55,13 @@ export const SITE_DATA = {
     highlightAward: {
       placement: '1st Place Winner',
       eventName: 'Smart Health Hackathon 2025',
-      href: '#proof',
+      href: '#wins',
     },
   },
 
   nav: [
     { id: 'work', label: 'Work' },
-    { id: 'proof', label: 'Credentials' },
+    { id: 'wins', label: 'Wins' },
     { id: 'contact', label: 'Contact' },
   ] as NavItem[],
 
@@ -68,11 +69,11 @@ export const SITE_DATA = {
     {
       id: 'innersight',
       title: 'InnerSight',
-      summary: '3-floor Three.js hospital wayfinding with A* routing across 42 waypoints.',
-      stack: ['Three.js', 'TypeScript', 'React', 'A*'],
+      highlight: '1st Place',
+      summary: 'Multi-floor hospital wayfinding using weighted A* routing across 42 indoor waypoints.',
+      stack: ['TypeScript', 'React', 'Three.js', 'A*'],
       metrics: [
         { label: 'path', value: '< 1ms' },
-        { label: 'render', value: '60 FPS' },
         { label: 'nodes', value: '42' },
       ],
       links: {},
@@ -111,11 +112,11 @@ export const SITE_DATA = {
       items: ['Python', 'TypeScript', 'JavaScript', 'Dart', 'SQL'],
     },
     {
-      title: '3D & Frontend',
-      items: ['Three.js', 'React Three Fiber', 'React', 'Next.js', 'Flutter', 'Tailwind CSS'],
+      title: 'Frontend',
+      items: ['React', 'Next.js', 'Tailwind CSS', 'Flutter'],
     },
     {
-      title: 'Backend & Data',
+      title: 'Backend',
       items: ['FastAPI', 'PostgreSQL', 'Express', 'REST APIs', 'Git', 'Vercel'],
     },
   ] as SkillGroup[],
@@ -127,10 +128,10 @@ export const SITE_DATA = {
       year: 'Oct 2025',
       placement: '1st Place Winner',
       projectTitle: 'InnerSight',
-      summary: '3D hospital wayfinding engine computing multi-floor A* paths across 3 building tiers.',
+      summary: 'Multi-floor hospital wayfinding computing shortest A* paths across 3 floors.',
       evidenceUrl: 'https://github.com/touzeeh',
       evidenceImage: '/wins/innersight-win.svg',
-      tags: ['1st Place', 'Three.js', 'A*'],
+      tags: ['1st Place', 'A*', 'TypeScript'],
     },
     {
       id: 'central-india-summit-2025',
@@ -138,17 +139,10 @@ export const SITE_DATA = {
       year: 'Aug 2025',
       placement: 'Best Full-Stack',
       projectTitle: 'KarigarKart',
-      summary: 'Normalized PostgreSQL and FastAPI inventory backend with cross-platform Flutter client.',
+      summary: 'Normalized PostgreSQL and FastAPI inventory backend paired with a Flutter client.',
       evidenceUrl: 'https://github.com/touzeeh/KarigarKartBackend',
       evidenceImage: '/wins/karigarkart-win.svg',
       tags: ['Best Full-Stack', 'FastAPI', 'PostgreSQL'],
     },
   ] as HackathonAward[],
-
-  facts: [
-    { label: 'Degree', value: 'BTech CSE · 2nd Year' },
-    { label: 'Focus', value: '3D WebGL & Python APIs' },
-    { label: 'Location', value: 'Bhopal, India' },
-    { label: 'Target', value: 'Summer 2027' },
-  ],
 };

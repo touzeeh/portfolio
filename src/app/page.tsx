@@ -2,10 +2,9 @@
 
 import React from 'react';
 import { MotionConfig } from 'framer-motion';
-import dynamic from 'next/dynamic';
-import { SmoothScroll, useScrollProgress } from '@/components/ui/SmoothScroll';
-import { SpatialProvider } from '@/context/SpatialContext';
-import { Scene3D } from '@/components/3d/Scene3D';
+import { SmoothScroll } from '@/components/ui/SmoothScroll';
+import { SnowCanvas } from '@/components/winter/SnowCanvas';
+import { WinterHorizon } from '@/components/winter/SnowDecor';
 import { Navbar } from '@/components/sections/Navbar';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { WorkSection } from '@/components/sections/WorkSection';
@@ -15,23 +14,14 @@ import { Footer } from '@/components/sections/Footer';
 import { BackToTop } from '@/components/ui/BackToTop';
 import { CustomCursor } from '@/components/ui/CustomCursor';
 import { MusicProvider } from '@/components/ui/Music';
-import { WayfindingRouteLine } from '@/components/ui/WayfindingRouteLine';
-
-const ModelInspectorModal = dynamic(
-  () => import('@/components/3d/ModelInspectorModal').then((m) => m.ModelInspectorModal),
-  { ssr: false }
-);
 
 function PortfolioContent() {
-  const { isMobile } = useScrollProgress();
-
   return (
-    <div className="relative min-h-screen text-[var(--text)] overflow-x-hidden selection:bg-[var(--accent)]/20 selection:text-[var(--accent)]">
-      {/* Continuous Full-Site 3D WebGL Spatial World */}
-      <Scene3D isMobile={isMobile} />
+    <div className="relative min-h-screen winter-sky text-[var(--text)] overflow-x-hidden selection:bg-[var(--accent)]/20 selection:text-[var(--text)]">
+      {/* Full-Site Polar Night Snowfall Canvas */}
+      <SnowCanvas />
 
       <Navbar />
-      <WayfindingRouteLine />
 
       <main id="main-content" className="relative z-10 pb-8">
         <HeroSection />
@@ -40,8 +30,8 @@ function PortfolioContent() {
         <ContactSection />
       </main>
 
+      <WinterHorizon />
       <Footer />
-      <ModelInspectorModal />
       <BackToTop />
       <CustomCursor />
     </div>
@@ -52,11 +42,9 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <SmoothScroll>
-        <SpatialProvider>
-          <MusicProvider>
-            <PortfolioContent />
-          </MusicProvider>
-        </SpatialProvider>
+        <MusicProvider>
+          <PortfolioContent />
+        </MusicProvider>
       </SmoothScroll>
     </MotionConfig>
   );

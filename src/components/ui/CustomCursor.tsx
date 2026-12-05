@@ -131,20 +131,20 @@ export const CustomCursor: React.FC = () => {
         className="fixed top-0 left-0 pointer-events-none flex items-center justify-center -translate-x-1/2 -translate-y-1/2 rounded-full will-change-transform z-10"
         style={{ x: ringX, y: ringY }}
         animate={{
-          width: isHovered ? 42 : isClicking ? 26 : 32,
-          height: isHovered ? 42 : isClicking ? 26 : 32,
+          width: isHovered ? 40 : isClicking ? 24 : 30,
+          height: isHovered ? 40 : isClicking ? 24 : 30,
           borderColor: isHovered
-            ? '#22d3ee'
+            ? '#7dd3fc'
             : isClicking
-            ? '#f1f5f9'
-            : 'rgba(34, 211, 238, 0.55)',
+            ? '#f8fafc'
+            : 'rgba(186, 230, 253, 0.5)',
           backgroundColor: isHovered
-            ? 'rgba(34, 211, 238, 0.12)'
+            ? 'rgba(125, 211, 252, 0.12)'
             : isClicking
-            ? 'rgba(241, 245, 249, 0.12)'
-            : 'rgba(34, 211, 238, 0.03)',
+            ? 'rgba(248, 250, 252, 0.14)'
+            : 'rgba(186, 230, 253, 0.03)',
           boxShadow: isHovered
-            ? '0 0 12px rgba(34, 211, 238, 0.25)'
+            ? '0 0 12px rgba(125, 211, 252, 0.24)'
             : 'none',
           borderWidth: '1.5px',
           scale: isClicking ? 0.92 : 1,
@@ -168,9 +168,9 @@ export const CustomCursor: React.FC = () => {
             scale: isClicking ? 0.85 : 1,
           }}
           transition={{ type: 'spring', damping: 28, stiffness: 500 }}
-          className="rounded-full bg-[var(--accent)] border-2 border-[var(--bg)] shadow-[0_0_12px_var(--accent),0_0_20px_rgba(34,211,238,0.8)] flex items-center justify-center cursor-none"
+          className="rounded-full bg-[var(--accent)] border-2 border-[var(--bg)] shadow-[0_0_10px_var(--accent)] flex items-center justify-center cursor-none"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#ffffff]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-white" />
         </motion.div>
       </motion.div>
 
@@ -179,17 +179,17 @@ export const CustomCursor: React.FC = () => {
         {ripples.map((ripple) => (
           <motion.div
             key={ripple.id}
-            initial={{ scale: 0.3, opacity: 0.9 }}
-            animate={{ scale: 2.4, opacity: 0 }}
+            initial={{ scale: 0.3, opacity: 0.85 }}
+            animate={{ scale: 2.2, opacity: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="fixed pointer-events-none -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-400 z-10"
+            className="fixed pointer-events-none -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-200 z-10"
             style={{
               left: ripple.x,
               top: ripple.y,
-              width: 32,
-              height: 32,
-              boxShadow: '0 0 14px rgba(34, 211, 238, 0.7)',
+              width: 30,
+              height: 30,
+              boxShadow: '0 0 10px rgba(186, 230, 253, 0.5)',
             }}
           />
         ))}

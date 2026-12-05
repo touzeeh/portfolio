@@ -5,8 +5,7 @@ import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { SITE_DATA, type HackathonAward } from '@/data/site';
-import { StageViewport3D } from '@/components/3d/StageViewport3D';
-import { TiltCard } from '@/components/ui/TiltCard';
+import { SnowCap } from '@/components/winter/SnowDecor';
 import { ArrowUpRightIcon, EyeIcon, TrophyIcon, XIcon } from '@/components/ui/Icons';
 import { scrollRevealVariants, VIEWPORT_CONFIG, SHARED_EASE } from '@/lib/animations';
 
@@ -45,125 +44,99 @@ export const CredentialsSection: React.FC = () => {
   }, [selectedAward]);
 
   return (
-    <section id="proof" className="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left 4 cols left open on desktop for 3D Award Prism */}
-        <div className="lg:col-span-4 space-y-2">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_CONFIG}
-            variants={scrollRevealVariants}
-          >
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--text)]">
-              Wins &amp; Stack
-            </h2>
-          </motion.div>
+    <section id="wins" className="scroll-mt-20 py-12 sm:py-20 px-4 sm:px-6 max-w-5xl mx-auto space-y-6">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT_CONFIG}
+        variants={scrollRevealVariants}
+        className="flex flex-col sm:flex-row sm:items-end justify-between gap-2"
+      >
+        <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--text)]">
+          Wins &amp; Stack
+        </h2>
+        <p className="text-xs font-mono text-[var(--text-muted)]">
+          {SITE_DATA.personal.profileLine}
+        </p>
+      </motion.div>
 
-          {/* Live 3D Award & Stack Prism */}
-          <div className="pt-2">
-            <div className="relative h-44 rounded-2xl border border-[var(--border)] bg-transparent overflow-hidden">
-              <StageViewport3D projectId="credentials" cameraZ={4.5} interactiveDrag={false} />
-              <span className="absolute bottom-2.5 left-3 text-[11px] font-mono text-amber-300/90 px-2 py-0.5 rounded bg-[var(--surface)]/80 border border-[var(--border)]">
-                Award Prism · 3D
-              </span>
+      {/* Verified Hackathon Wins */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {SITE_DATA.hackathons.map((award) => (
+          <article
+            key={award.id}
+            className="frost-card p-5 sm:p-6 rounded-2xl flex flex-col justify-between"
+          >
+            <SnowCap variant="compact" />
+
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2 text-xs font-mono">
+                <span className="inline-flex items-center gap-1.5 text-amber-300 font-semibold">
+                  <TrophyIcon className="w-3.5 h-3.5 text-amber-400" />
+                  <span>{award.placement}</span>
+                </span>
+                <span className="text-[var(--text-muted)] tabular-nums">{award.year}</span>
+              </div>
+
+              <div>
+                <h3 className="font-display text-lg font-semibold text-[var(--text)]">
+                  {award.eventName}
+                </h3>
+                <p className="text-xs font-mono text-[var(--accent)] mt-0.5">
+                  {award.projectTitle}
+                </p>
+              </div>
+
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                {award.summary}
+              </p>
+            </div>
+
+            <div className="pt-4 mt-4 border-t border-[var(--border)] flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={(e) => handleOpenProof(award, e)}
+                className="btn-secondary text-xs py-2 px-3 min-h-[38px]"
+              >
+                <EyeIcon className="w-3.5 h-3.5 text-amber-300" />
+                <span>View Proof</span>
+              </button>
+
+              <a
+                href={award.evidenceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+              >
+                <span>Repo</span>
+                <ArrowUpRightIcon className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {/* Direct 3-Row Stack Matrix */}
+      <div className="frost-card p-5 sm:p-6 rounded-2xl space-y-4">
+        <SnowCap variant="wide" />
+
+        {SITE_DATA.stack.map((group) => (
+          <div
+            key={group.title}
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 last:pb-0 border-b last:border-b-0 border-[var(--border)]"
+          >
+            <span className="text-xs font-mono text-[var(--text-muted)] shrink-0 sm:w-28">
+              {group.title}
+            </span>
+            <div className="flex flex-wrap gap-1.5 flex-1">
+              {group.items.map((item) => (
+                <span key={item} className="tech-chip">
+                  {item}
+                </span>
+              ))}
             </div>
           </div>
-
-          {/* Direct 4-Cell Fact Table */}
-          <div className="pt-2 grid grid-cols-2 lg:grid-cols-1 gap-2.5">
-            {SITE_DATA.facts.map((fact) => (
-              <div key={fact.label} className="hud-subpanel px-3.5 py-2.5 rounded-xl">
-                <span className="text-[11px] font-mono text-[var(--text-muted)] block">
-                  {fact.label}
-                </span>
-                <span className="text-sm font-medium text-[var(--text)] block mt-0.5 tabular-nums">
-                  {fact.value}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Right 8 cols: Hackathon Wins + Clean Stack Matrix */}
-        <div className="lg:col-span-8 space-y-6">
-          {/* Verified Hackathon Wins */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {SITE_DATA.hackathons.map((award) => (
-              <TiltCard
-                key={award.id}
-                borderRadius="lg"
-                glareColor="rgba(251, 191, 36, 0.16)"
-                className="hud-panel p-5 rounded-2xl flex flex-col justify-between h-full"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2 text-xs font-mono">
-                    <span className="inline-flex items-center gap-1.5 text-amber-300 font-semibold">
-                      <TrophyIcon className="w-3.5 h-3.5 text-amber-400" />
-                      <span>{award.placement}</span>
-                    </span>
-                    <span className="text-[var(--text-muted)] tabular-nums">{award.year}</span>
-                  </div>
-
-                  <div>
-                    <h3 className="font-display text-lg font-semibold text-[var(--text)]">
-                      {award.eventName}
-                    </h3>
-                    <p className="text-xs font-mono text-[var(--accent)] mt-0.5">
-                      {award.projectTitle}
-                    </p>
-                  </div>
-
-                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                    {award.summary}
-                  </p>
-                </div>
-
-                <div className="pt-4 mt-4 border-t border-[var(--border)] flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={(e) => handleOpenProof(award, e)}
-                    className="btn-secondary text-xs py-2 px-3 min-h-[38px]"
-                  >
-                    <EyeIcon className="w-3.5 h-3.5 text-amber-300" />
-                    <span>View Proof</span>
-                  </button>
-
-                  <a
-                    href={award.evidenceUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
-                  >
-                    <span>Repo</span>
-                    <ArrowUpRightIcon className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </TiltCard>
-            ))}
-          </div>
-
-          {/* Direct 3-Row Stack Matrix */}
-          <div className="hud-panel p-5 sm:p-6 rounded-2xl space-y-4">
-            {SITE_DATA.stack.map((group) => (
-              <div
-                key={group.title}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 last:pb-0 border-b last:border-b-0 border-[var(--border)]"
-              >
-                <span className="text-xs font-mono text-[var(--text-muted)] shrink-0 sm:w-32">
-                  {group.title}
-                </span>
-                <div className="flex flex-wrap gap-1.5 flex-1">
-                  {group.items.map((item) => (
-                    <span key={item} className="tech-chip">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Proof Lightbox Modal */}
@@ -177,7 +150,7 @@ export const CredentialsSection: React.FC = () => {
                 exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
                 transition={{ duration: 0.2, ease: SHARED_EASE }}
                 onClick={handleCloseProof}
-                className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#050811]/88 backdrop-blur-xl"
+                className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-[#060a13]/88 backdrop-blur-xl"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="proof-title"
@@ -193,13 +166,13 @@ export const CredentialsSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCloseProof}
-                    className="absolute top-3 right-3 w-10 h-10 rounded-full hud-subpanel text-[var(--text-muted)] hover:text-[var(--text)] hover:border-amber-400/60 flex items-center justify-center z-20 cursor-pointer transition-colors"
+                    className="absolute top-3 right-3 w-10 h-10 rounded-full frost-subcard text-[var(--text-muted)] hover:text-[var(--text)] hover:border-amber-400/60 flex items-center justify-center z-20 cursor-pointer transition-colors"
                     aria-label="Close proof dialog"
                   >
                     <XIcon size={18} />
                   </button>
 
-                  <div className="relative w-full h-56 sm:h-64 bg-[#060913] border-b border-[var(--border)] shrink-0">
+                  <div className="relative w-full h-56 sm:h-64 bg-[#070b15] border-b border-[var(--border)] shrink-0">
                     <Image
                       src={selectedAward.evidenceImage}
                       alt={`${selectedAward.eventName} certificate`}
